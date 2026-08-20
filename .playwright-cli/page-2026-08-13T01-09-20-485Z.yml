@@ -1,0 +1,220 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - link "[SUBSTITUIR:." [ref=e6] [cursor=pointer]:
+        - /url: "#home"
+      - navigation [ref=e7]:
+        - list [ref=e8]:
+          - listitem [ref=e9]:
+            - link "Início" [ref=e10] [cursor=pointer]:
+              - /url: "#home"
+          - listitem [ref=e11]:
+            - link "Sobre" [ref=e12] [cursor=pointer]:
+              - /url: "#about"
+          - listitem [ref=e13]:
+            - link "Projetos" [ref=e14] [cursor=pointer]:
+              - /url: "#projects"
+          - listitem [ref=e15]:
+            - link "Experiência" [ref=e16] [cursor=pointer]:
+              - /url: "#experience"
+          - listitem [ref=e17]:
+            - link "Contato" [ref=e18] [cursor=pointer]:
+              - /url: "#contact"
+        - generic [ref=e19]:
+          - button "Toggle language" [ref=e20]: EN
+          - button "Toggle theme" [ref=e21]
+  - main [ref=e28]:
+    - generic [ref=e29]:
+      - generic [ref=e30]:
+        - generic [ref=e31]:
+          - generic [ref=e32]:
+            - paragraph [ref=e33]: Olá, eu sou
+            - 'heading "[SUBSTITUIR: SEU NOME]. Desenvolvedor de Software" [level=1] [ref=e34]': "[SUBSTITUIR: SEU NOME].Desenvolvedor de Software"
+          - paragraph [ref=e35]: Transformo ideias em aplicações simples, funcionais e bem estruturadas.
+          - generic [ref=e36]:
+            - link "Ver projetos" [ref=e37] [cursor=pointer]:
+              - /url: "#projects"
+            - link "Entrar em contato" [ref=e40] [cursor=pointer]:
+              - /url: "#contact"
+          - generic [ref=e41]:
+            - link "GitHub" [ref=e42] [cursor=pointer]:
+              - /url: "https://github.com/[SUBSTITUIR: SEU-USUARIO]"
+            - link "LinkedIn" [ref=e47] [cursor=pointer]:
+              - /url: "https://linkedin.com/in/[SUBSTITUIR: SEU-USUARIO]"
+            - link "Currículo" [ref=e53] [cursor=pointer]:
+              - /url: /curriculo.pdf
+        - generic [ref=e57]: "["
+      - generic [ref=e61]: Rolar
+    - generic [ref=e64]:
+      - heading "Sobre Mim" [level=2] [ref=e66]
+      - generic [ref=e67]:
+        - paragraph [ref=e69]: Sou estudante/desenvolvedor apaixonado por tecnologia e desenvolvimento de software. Tenho interesse em desenvolvimento web, engenharia de software e construção de aplicações que resolvam problemas reais. Busco constantemente aprimorar meus conhecimentos e participar de projetos que me permitam evoluir tecnicamente e profissionalmente.
+        - generic [ref=e70]:
+          - generic [ref=e71]:
+            - heading "Formação" [level=3] [ref=e72]
+            - paragraph [ref=e73]: Engenharia de Software
+          - generic [ref=e74]:
+            - heading "Foco Atual" [level=3] [ref=e75]
+            - paragraph [ref=e76]: Desenvolvimento Full Stack
+          - generic [ref=e77]:
+            - heading "Interesses" [level=3] [ref=e78]
+            - paragraph [ref=e79]: Web Development, APIs, Cloud e Software Engineering
+          - generic [ref=e80]:
+            - heading "Localização" [level=3] [ref=e81]
+            - paragraph [ref=e82]: Brasil
+    - generic [ref=e83]:
+      - heading "Tecnologias e Ferramentas" [level=2] [ref=e85]
+      - generic [ref=e86]:
+        - generic [ref=e87]:
+          - heading "Front-end" [level=3] [ref=e88]
+          - list [ref=e89]:
+            - listitem [ref=e90]: HTML
+            - listitem [ref=e92]: CSS
+            - listitem [ref=e94]: JavaScript
+            - listitem [ref=e96]: TypeScript
+            - listitem [ref=e98]: React
+            - listitem [ref=e100]: Tailwind CSS
+        - generic [ref=e102]:
+          - heading "Back-end" [level=3] [ref=e103]
+          - list [ref=e104]:
+            - listitem [ref=e105]: Node.js
+            - listitem [ref=e107]: Express
+            - listitem [ref=e109]: APIs REST
+            - listitem [ref=e111]: Java
+        - generic [ref=e113]:
+          - heading "Banco de Dados" [level=3] [ref=e114]
+          - list [ref=e115]:
+            - listitem [ref=e116]: PostgreSQL
+            - listitem [ref=e118]: MySQL
+            - listitem [ref=e120]: MongoDB
+        - generic [ref=e122]:
+          - heading "Ferramentas" [level=3] [ref=e123]
+          - list [ref=e124]:
+            - listitem [ref=e125]: Git
+            - listitem [ref=e127]: GitHub
+            - listitem [ref=e129]: Figma
+            - listitem [ref=e131]: VS Code
+            - listitem [ref=e133]: Docker
+    - generic [ref=e135]:
+      - heading "Projetos" [level=2] [ref=e137]
+      - generic [ref=e138]:
+        - generic [ref=e140]:
+          - generic [ref=e142]:
+            - paragraph [ref=e143]: "2023"
+            - heading "Projeto 01" [level=3] [ref=e144]
+            - paragraph [ref=e146]: Primeiro projeto acadêmico focado em resolver problemas de gestão de tempo utilizando técnicas de Pomodoro e listas de tarefas locais.
+            - list [ref=e147]:
+              - listitem [ref=e148]: HTML
+              - listitem [ref=e149]: CSS
+              - listitem [ref=e150]: JavaScript
+            - generic [ref=e151]:
+              - link "GitHub Repository" [ref=e152] [cursor=pointer]:
+                - /url: "https://github.com/[SUBSTITUIR: SEU-USUARIO]"
+              - link "Live Demo" [ref=e156] [cursor=pointer]:
+                - /url: https://vercel.app
+          - link [ref=e162] [cursor=pointer]:
+            - /url: https://vercel.app
+            - img "Projeto 01" [ref=e164]
+        - generic [ref=e165]:
+          - generic [ref=e167]:
+            - paragraph [ref=e168]: "2024"
+            - heading "Projeto 02" [level=3] [ref=e169]
+            - paragraph [ref=e171]: Plataforma web para conectar estudantes a monitores universitários, facilitando o agendamento de aulas de reforço online.
+            - list [ref=e172]:
+              - listitem [ref=e173]: React
+              - listitem [ref=e174]: Node.js
+              - listitem [ref=e175]: Express
+              - listitem [ref=e176]: MySQL
+            - link "GitHub Repository" [ref=e178] [cursor=pointer]:
+              - /url: "https://github.com/[SUBSTITUIR: SEU-USUARIO]"
+          - link [ref=e183] [cursor=pointer]:
+            - /url: "https://github.com/[SUBSTITUIR: SEU-USUARIO]"
+            - img "Projeto 02" [ref=e185]
+        - generic [ref=e186]:
+          - generic [ref=e188]:
+            - paragraph [ref=e189]: "2025"
+            - heading "Projeto 03" [level=3] [ref=e190]
+            - paragraph [ref=e192]: Sistema completo e responsivo para gestão financeira pessoal com painéis interativos e relatórios mensais gerados automaticamente.
+            - list [ref=e193]:
+              - listitem [ref=e194]: React
+              - listitem [ref=e195]: TypeScript
+              - listitem [ref=e196]: Tailwind CSS
+              - listitem [ref=e197]: PostgreSQL
+              - listitem [ref=e198]: Prisma
+            - generic [ref=e199]:
+              - link "GitHub Repository" [ref=e200] [cursor=pointer]:
+                - /url: "https://github.com/[SUBSTITUIR: SEU-USUARIO]"
+              - link "Live Demo" [ref=e204] [cursor=pointer]:
+                - /url: https://vercel.app
+          - link [ref=e210] [cursor=pointer]:
+            - /url: https://vercel.app
+            - img "Projeto 03" [ref=e212]
+    - generic [ref=e213]:
+      - heading "Experiência" [level=2] [ref=e215]
+      - generic [ref=e216]:
+        - generic [ref=e217]:
+          - generic [ref=e219]:
+            - heading "Desenvolvedor Front-End Júnior" [level=3] [ref=e220]
+            - generic [ref=e221]: Jan 2024 — Atual
+          - 'heading "[SUBSTITUIR: Empresa / Instituição]" [level=4] [ref=e222]'
+          - paragraph [ref=e223]: Atuação no desenvolvimento e manutenção de interfaces de usuário utilizando React e Tailwind CSS, além de integração com APIs REST e colaboração em times ágeis.
+          - list [ref=e224]:
+            - listitem [ref=e225]: React
+            - listitem [ref=e226]: TypeScript
+            - listitem [ref=e227]: Tailwind CSS
+            - listitem [ref=e228]: Git
+        - generic [ref=e229]:
+          - generic [ref=e231]:
+            - heading "Desenvolvedor Full Stack (Voluntário)" [level=3] [ref=e232]
+            - generic [ref=e233]: Ago 2023 — Dez 2023
+          - 'heading "[SUBSTITUIR: Projeto de Extensão]" [level=4] [ref=e234]'
+          - paragraph [ref=e235]: Desenvolvimento de uma plataforma interna para gerenciar eventos acadêmicos, melhorando significativamente a organização e emissão de certificados.
+          - list [ref=e236]:
+            - listitem [ref=e237]: Node.js
+            - listitem [ref=e238]: Express
+            - listitem [ref=e239]: React
+            - listitem [ref=e240]: PostgreSQL
+    - generic [ref=e241]:
+      - generic [ref=e242]:
+        - heading "Contato" [level=2] [ref=e243]
+        - paragraph [ref=e244]: Tem uma proposta ou projeto em mente? Vamos conversar.
+      - generic [ref=e245]:
+        - generic [ref=e246]:
+          - paragraph [ref=e247]: Estou sempre aberto a novas oportunidades e desafios. Sinta-se à vontade para entrar em contato através do formulário ou diretamente pelos canais abaixo.
+          - generic [ref=e248]:
+            - link [ref=e249] [cursor=pointer]:
+              - /url: "mailto:[SUBSTITUIR: seuemail@email.com]"
+              - generic [ref=e254]:
+                - heading "E-mail" [level=4] [ref=e255]
+                - paragraph [ref=e256]: "[SUBSTITUIR: seuemail@email.com]"
+            - link [ref=e257] [cursor=pointer]:
+              - /url: https://wa.me/5511999999999
+              - generic [ref=e261]:
+                - heading "WhatsApp" [level=4] [ref=e262]
+                - paragraph [ref=e263]: "[SUBSTITUIR: +5511999999999]"
+        - generic [ref=e265]:
+          - generic [ref=e266]:
+            - generic [ref=e267]: Nome
+            - textbox "Nome" [ref=e268]:
+              - /placeholder: Seu nome completo
+          - generic [ref=e269]:
+            - generic [ref=e270]: E-mail
+            - textbox "E-mail" [ref=e271]:
+              - /placeholder: seu@email.com
+          - generic [ref=e272]:
+            - generic [ref=e273]: Mensagem
+            - textbox "Mensagem" [ref=e274]:
+              - /placeholder: Como posso ajudar?
+          - button "Enviar mensagem" [ref=e275]
+  - contentinfo [ref=e279]:
+    - generic [ref=e280]:
+      - generic [ref=e281]:
+        - paragraph [ref=e282]: "© 2026 [SUBSTITUIR: SEU NOME]. Todos os direitos reservados."
+        - paragraph [ref=e283]: Desenvolvido com React.
+      - generic [ref=e284]:
+        - link "GitHub" [ref=e285] [cursor=pointer]:
+          - /url: "https://github.com/[SUBSTITUIR: SEU-USUARIO]"
+        - link "LinkedIn" [ref=e289] [cursor=pointer]:
+          - /url: "https://linkedin.com/in/[SUBSTITUIR: SEU-USUARIO]"
+        - link "Email" [ref=e294] [cursor=pointer]:
+          - /url: "mailto:[SUBSTITUIR: seuemail@email.com]"

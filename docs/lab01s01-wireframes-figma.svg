@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2500" height="2000" viewBox="0 0 2500 2000">
+  <title>Lab01S01 — Wireframes do Portfólio</title>
+  <desc>Wireframes de média fidelidade do portfólio, prontos para importação no Figma.</desc>
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0F172A" flood-opacity="0.12"/>
+    </filter>
+    <style>
+      .canvas-title { font: 700 30px Inter, Arial, sans-serif; fill: #0F172A; }
+      .canvas-subtitle { font: 400 15px Inter, Arial, sans-serif; fill: #64748B; }
+      .frame-label { font: 700 14px Inter, Arial, sans-serif; fill: #475569; letter-spacing: 1.5px; }
+      .nav { font: 600 13px Inter, Arial, sans-serif; fill: #475569; }
+      .display { font: 700 44px Inter, Arial, sans-serif; fill: #172033; }
+      .display-mobile { font: 700 24px Inter, Arial, sans-serif; fill: #172033; }
+      .role { font: 600 28px Inter, Arial, sans-serif; fill: #64748B; }
+      .role-mobile { font: 600 16px Inter, Arial, sans-serif; fill: #64748B; }
+      .section-title { font: 700 23px Inter, Arial, sans-serif; fill: #172033; }
+      .section-title-mobile { font: 700 16px Inter, Arial, sans-serif; fill: #172033; }
+      .body { font: 400 14px Inter, Arial, sans-serif; fill: #64748B; }
+      .body-small { font: 400 11px Inter, Arial, sans-serif; fill: #64748B; }
+      .label { font: 700 11px Inter, Arial, sans-serif; fill: #334155; letter-spacing: .5px; }
+      .button { font: 700 12px Inter, Arial, sans-serif; fill: #FFFFFF; }
+      .button-secondary { font: 700 12px Inter, Arial, sans-serif; fill: #334155; }
+      .chip { font: 600 10px Inter, Arial, sans-serif; fill: #475569; }
+      .accent-text { font: 700 12px Inter, Arial, sans-serif; fill: #0F766E; }
+      .note-title { font: 700 18px Inter, Arial, sans-serif; fill: #172033; }
+      .note-body { font: 400 13px Inter, Arial, sans-serif; fill: #475569; }
+      .note-small { font: 500 11px Inter, Arial, sans-serif; fill: #64748B; }
+    </style>
+  </defs>
+
+  <rect id="canvas-background" width="2500" height="2000" fill="#E9EEF3"/>
+
+  <g id="document-header" data-name="01 — Título do documento">
+    <text x="80" y="70" class="canvas-title">Lab01S01 — Wireframes do Portfólio</text>
+    <text x="80" y="101" class="canvas-subtitle">Média fidelidade · página única responsiva · navegação por âncoras</text>
+    <rect x="2140" y="48" width="280" height="44" rx="22" fill="#D7E7E4"/>
+    <circle cx="2170" cy="70" r="7" fill="#0F766E"/>
+    <text x="2190" y="75" class="accent-text">PRONTO PARA IMPORTAR NO FIGMA</text>
+  </g>
+
+  <g id="desktop-wireframe" data-name="02 — Wireframe Desktop 1280">
+    <text x="80" y="150" class="frame-label">DESKTOP · 1280 PX · PÁGINA ÚNICA</text>
+    <rect x="80" y="175" width="1320" height="1735" rx="10" fill="#FFFFFF" filter="url(#shadow)"/>
+
+    <g id="desktop-header" data-name="Cabeçalho e navegação">
+      <rect x="80" y="175" width="1320" height="76" rx="10" fill="#FFFFFF"/>
+      <line x1="80" y1="251" x2="1400" y2="251" stroke="#CBD5E1"/>
+      <text x="126" y="220" class="section-title">Seu Nome<tspan fill="#0F766E">.</tspan></text>
+      <text x="865" y="219" class="nav">Início</text>
+      <text x="928" y="219" class="nav">Sobre</text>
+      <text x="990" y="219" class="nav">Projetos</text>
+      <text x="1070" y="219" class="nav">Experiência</text>
+      <text x="1174" y="219" class="nav">Contato</text>
+      <line x1="1260" y1="197" x2="1260" y2="230" stroke="#CBD5E1"/>
+      <text x="1282" y="219" class="label">PT</text>
+      <circle cx="1344" cy="214" r="11" fill="none" stroke="#64748B" stroke-width="2"/>
+      <path d="M1344 200V204M1344 224V228M1330 214H1334M1354 214H1358" stroke="#64748B" stroke-width="2"/>
+    </g>
+
+    <g id="desktop-hero" data-name="Área principal — Hero">
+      <rect x="80" y="252" width="1320" height="360" fill="#F8FAFC"/>
+      <text x="126" y="327" class="accent-text">OLÁ, EU SOU</text>
+      <text x="126" y="388" class="display">[SEU NOME]</text>
+      <text x="126" y="430" class="role">Desenvolvedor de Software</text>
+      <text x="126" y="474" class="body">Transformo ideias em aplicações simples, funcionais e bem estruturadas.</text>
+      <rect x="126" y="510" width="135" height="42" rx="6" fill="#0F766E"/>
+      <text x="153" y="536" class="button">Ver projetos →</text>
+      <rect x="275" y="510" width="158" height="42" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <text x="299" y="536" class="button-secondary">Entrar em contato</text>
+      <rect x="1030" y="304" width="230" height="230" rx="16" fill="#E2E8F0" stroke="#CBD5E1"/>
+      <circle cx="1145" cy="382" r="42" fill="#CBD5E1"/>
+      <path d="M1078 490C1093 441 1120 421 1145 421C1170 421 1197 441 1212 490" fill="#CBD5E1"/>
+      <text x="1093" y="566" class="note-small">Imagem / avatar</text>
+    </g>
+
+    <g id="desktop-about" data-name="Conteúdo — Sobre">
+      <text x="126" y="672" class="section-title">Sobre mim</text>
+      <rect x="126" y="686" width="42" height="4" rx="2" fill="#0F766E"/>
+      <text x="126" y="733" class="body">Resumo profissional e acadêmico com foco nas principais competências,</text>
+      <text x="126" y="757" class="body">objetivos e áreas de interesse do desenvolvedor.</text>
+      <rect x="830" y="654" width="430" height="132" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+      <text x="858" y="686" class="label">FORMAÇÃO</text>
+      <text x="858" y="710" class="body">Engenharia de Software</text>
+      <text x="858" y="742" class="label">FOCO ATUAL</text>
+      <text x="858" y="766" class="body">Desenvolvimento Full Stack</text>
+      <line x1="126" y1="824" x2="1354" y2="824" stroke="#CBD5E1"/>
+    </g>
+
+    <g id="desktop-skills" data-name="Conteúdo — Tecnologias">
+      <text x="126" y="875" class="section-title">Tecnologias e ferramentas</text>
+      <rect x="126" y="889" width="42" height="4" rx="2" fill="#0F766E"/>
+      <g transform="translate(126 925)">
+        <rect width="268" height="108" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <text x="20" y="30" class="label">FRONT-END</text>
+        <text x="20" y="57" class="body-small">HTML · CSS · JavaScript</text>
+        <text x="20" y="80" class="body-small">React · TypeScript · Tailwind</text>
+      </g>
+      <g transform="translate(414 925)">
+        <rect width="268" height="108" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <text x="20" y="30" class="label">BACK-END</text>
+        <text x="20" y="57" class="body-small">Node.js · Express · APIs REST</text>
+        <text x="20" y="80" class="body-small">Java · serviços</text>
+      </g>
+      <g transform="translate(702 925)">
+        <rect width="268" height="108" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <text x="20" y="30" class="label">BANCO DE DADOS</text>
+        <text x="20" y="57" class="body-small">PostgreSQL · MySQL</text>
+        <text x="20" y="80" class="body-small">MongoDB</text>
+      </g>
+      <g transform="translate(990 925)">
+        <rect width="270" height="108" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <text x="20" y="30" class="label">FERRAMENTAS</text>
+        <text x="20" y="57" class="body-small">Git · GitHub · Figma</text>
+        <text x="20" y="80" class="body-small">VS Code · Docker</text>
+      </g>
+    </g>
+
+    <g id="desktop-projects" data-name="Conteúdo — Projetos">
+      <text x="126" y="1097" class="section-title">Projetos</text>
+      <rect x="126" y="1111" width="42" height="4" rx="2" fill="#0F766E"/>
+      <line x1="742" y1="1150" x2="742" y2="1374" stroke="#94A3B8" stroke-dasharray="5 5"/>
+      <circle cx="742" cy="1204" r="7" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+      <rect x="126" y="1150" width="540" height="132" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+      <text x="150" y="1181" class="accent-text">2024</text>
+      <text x="150" y="1211" class="section-title">Projeto 01</text>
+      <text x="150" y="1242" class="body-small">Descrição curta do projeto e do problema resolvido.</text>
+      <rect x="516" y="1168" width="126" height="88" rx="6" fill="#E2E8F0"/>
+      <rect x="818" y="1150" width="442" height="132" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+      <text x="842" y="1181" class="accent-text">2025</text>
+      <text x="842" y="1211" class="section-title">Projeto 02</text>
+      <text x="842" y="1242" class="body-small">Tecnologias, repositório e demonstração do trabalho.</text>
+      <rect x="1110" y="1168" width="126" height="88" rx="6" fill="#E2E8F0"/>
+      <g transform="translate(126 1308)">
+        <rect width="70" height="24" rx="12" fill="#E2E8F0"/><text x="18" y="16" class="chip">React</text>
+        <rect x="80" width="88" height="24" rx="12" fill="#E2E8F0"/><text x="96" y="16" class="chip">TypeScript</text>
+        <rect x="178" width="76" height="24" rx="12" fill="#E2E8F0"/><text x="195" y="16" class="chip">GitHub</text>
+      </g>
+      <line x1="126" y1="1394" x2="1354" y2="1394" stroke="#CBD5E1"/>
+    </g>
+
+    <g id="desktop-experience" data-name="Conteúdo — Experiência">
+      <text x="126" y="1445" class="section-title">Experiência</text>
+      <rect x="126" y="1459" width="42" height="4" rx="2" fill="#0F766E"/>
+      <line x1="154" y1="1493" x2="154" y2="1608" stroke="#94A3B8"/>
+      <circle cx="154" cy="1510" r="7" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+      <text x="186" y="1516" class="label">DESENVOLVEDOR FRONT-END JÚNIOR</text>
+      <text x="186" y="1540" class="body-small">Empresa / instituição · Jan 2024 — Atual</text>
+      <text x="186" y="1568" class="body">Principais responsabilidades e tecnologias utilizadas.</text>
+      <circle cx="154" cy="1600" r="7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+      <text x="186" y="1606" class="label">PROJETO DE EXTENSÃO / EXPERIÊNCIA ACADÊMICA</text>
+    </g>
+
+    <g id="desktop-contact" data-name="Conteúdo — Contato">
+      <line x1="126" y1="1640" x2="1354" y2="1640" stroke="#CBD5E1"/>
+      <text x="126" y="1691" class="section-title">Contato</text>
+      <rect x="126" y="1705" width="42" height="4" rx="2" fill="#0F766E"/>
+      <text x="126" y="1747" class="body">Canais diretos e formulário para novas oportunidades.</text>
+      <rect x="126" y="1770" width="425" height="48" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+      <text x="150" y="1799" class="body-small">E-mail · seuemail@email.com</text>
+      <rect x="590" y="1680" width="670" height="46" rx="7" fill="#F8FAFC" stroke="#CBD5E1"/>
+      <text x="610" y="1708" class="body-small">Seu nome</text>
+      <rect x="590" y="1740" width="670" height="46" rx="7" fill="#F8FAFC" stroke="#CBD5E1"/>
+      <text x="610" y="1768" class="body-small">seu@email.com</text>
+      <rect x="590" y="1800" width="670" height="44" rx="7" fill="#0F766E"/>
+      <text x="878" y="1827" class="button">Enviar mensagem</text>
+    </g>
+
+    <g id="desktop-footer" data-name="Rodapé">
+      <rect x="80" y="1860" width="1320" height="50" rx="0" fill="#F8FAFC"/>
+      <line x1="80" y1="1860" x2="1400" y2="1860" stroke="#CBD5E1"/>
+      <text x="126" y="1891" class="body-small">© 2026 Seu Nome · Desenvolvido com React</text>
+      <text x="1268" y="1891" class="body-small">GitHub · LinkedIn</text>
+    </g>
+  </g>
+
+  <g id="mobile-wireframe" data-name="03 — Wireframe Mobile 390">
+    <text x="1480" y="150" class="frame-label">MOBILE · 390 PX · RESPONSIVO</text>
+    <rect x="1480" y="175" width="390" height="1735" rx="18" fill="#FFFFFF" filter="url(#shadow)"/>
+    <rect x="1480" y="175" width="390" height="64" rx="18" fill="#FFFFFF"/>
+    <line x1="1480" y1="239" x2="1870" y2="239" stroke="#CBD5E1"/>
+    <text x="1504" y="214" class="section-title-mobile">Seu Nome<tspan fill="#0F766E">.</tspan></text>
+    <rect x="1822" y="199" width="24" height="2" fill="#475569"/>
+    <rect x="1822" y="207" width="24" height="2" fill="#475569"/>
+    <rect x="1822" y="215" width="24" height="2" fill="#475569"/>
+
+    <g id="mobile-hero" data-name="Mobile — Hero">
+      <rect x="1480" y="240" width="390" height="275" fill="#F8FAFC"/>
+      <text x="1504" y="284" class="accent-text">OLÁ, EU SOU</text>
+      <text x="1504" y="322" class="display-mobile">[SEU NOME]</text>
+      <text x="1504" y="351" class="role-mobile">Desenvolvedor de Software</text>
+      <text x="1504" y="385" class="body-small">Aplicações simples, funcionais e bem estruturadas.</text>
+      <rect x="1504" y="414" width="122" height="38" rx="6" fill="#0F766E"/>
+      <text x="1529" y="438" class="button">Ver projetos</text>
+      <rect x="1638" y="414" width="144" height="38" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <text x="1660" y="438" class="button-secondary">Entrar em contato</text>
+      <text x="1504" y="487" class="body-small">GitHub · LinkedIn · Currículo</text>
+    </g>
+
+    <g id="mobile-about" data-name="Mobile — Sobre">
+      <text x="1504" y="558" class="section-title-mobile">Sobre mim</text>
+      <rect x="1504" y="570" width="34" height="3" rx="2" fill="#0F766E"/>
+      <text x="1504" y="606" class="body-small">Resumo profissional e acadêmico do portfólio.</text>
+      <text x="1504" y="626" class="body-small">Objetivos, competências e áreas de interesse.</text>
+      <rect x="1504" y="650" width="342" height="92" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+      <text x="1522" y="680" class="label">FORMAÇÃO</text>
+      <text x="1522" y="704" class="body-small">Engenharia de Software</text>
+      <text x="1692" y="680" class="label">FOCO ATUAL</text>
+      <text x="1692" y="704" class="body-small">Full Stack</text>
+    </g>
+
+    <g id="mobile-skills" data-name="Mobile — Tecnologias">
+      <line x1="1504" y1="778" x2="1846" y2="778" stroke="#CBD5E1"/>
+      <text x="1504" y="822" class="section-title-mobile">Tecnologias e ferramentas</text>
+      <rect x="1504" y="834" width="34" height="3" rx="2" fill="#0F766E"/>
+      <rect x="1504" y="858" width="164" height="76" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+      <text x="1520" y="884" class="label">FRONT-END</text>
+      <text x="1520" y="908" class="body-small">React · TypeScript</text>
+      <rect x="1682" y="858" width="164" height="76" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+      <text x="1698" y="884" class="label">FERRAMENTAS</text>
+      <text x="1698" y="908" class="body-small">Git · Figma</text>
+    </g>
+
+    <g id="mobile-projects" data-name="Mobile — Projetos">
+      <line x1="1504" y1="970" x2="1846" y2="970" stroke="#CBD5E1"/>
+      <text x="1504" y="1014" class="section-title-mobile">Projetos</text>
+      <rect x="1504" y="1026" width="34" height="3" rx="2" fill="#0F766E"/>
+      <rect x="1504" y="1052" width="342" height="138" rx="9" fill="#F8FAFC" stroke="#CBD5E1"/>
+      <rect x="1520" y="1068" width="104" height="84" rx="6" fill="#E2E8F0"/>
+      <text x="1642" y="1080" class="accent-text">2024</text>
+      <text x="1642" y="1108" class="section-title-mobile">Projeto 01</text>
+      <text x="1642" y="1133" class="body-small">Descrição curta e tecnologias.</text>
+      <rect x="1642" y="1150" width="53" height="20" rx="10" fill="#E2E8F0"/><text x="1653" y="1164" class="chip">React</text>
+      <rect x="1504" y="1206" width="342" height="138" rx="9" fill="#F8FAFC" stroke="#CBD5E1"/>
+      <rect x="1520" y="1222" width="104" height="84" rx="6" fill="#E2E8F0"/>
+      <text x="1642" y="1234" class="accent-text">2025</text>
+      <text x="1642" y="1262" class="section-title-mobile">Projeto 02</text>
+      <text x="1642" y="1287" class="body-small">Repositório e demonstração.</text>
+    </g>
+
+    <g id="mobile-experience" data-name="Mobile — Experiência">
+      <line x1="1504" y1="1380" x2="1846" y2="1380" stroke="#CBD5E1"/>
+      <text x="1504" y="1424" class="section-title-mobile">Experiência</text>
+      <rect x="1504" y="1436" width="34" height="3" rx="2" fill="#0F766E"/>
+      <line x1="1520" y1="1460" x2="1520" y2="1553" stroke="#94A3B8"/>
+      <circle cx="1520" cy="1474" r="6" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+      <text x="1540" y="1479" class="label">FRONT-END JÚNIOR</text>
+      <text x="1540" y="1502" class="body-small">Empresa · 2024 — Atual</text>
+      <text x="1540" y="1532" class="body-small">Atuação, responsabilidades e stack.</text>
+    </g>
+
+    <g id="mobile-contact" data-name="Mobile — Contato">
+      <line x1="1504" y1="1580" x2="1846" y2="1580" stroke="#CBD5E1"/>
+      <text x="1504" y="1624" class="section-title-mobile">Contato</text>
+      <rect x="1504" y="1636" width="34" height="3" rx="2" fill="#0F766E"/>
+      <rect x="1504" y="1660" width="342" height="42" rx="7" fill="#F8FAFC" stroke="#CBD5E1"/>
+      <text x="1520" y="1686" class="body-small">Seu nome</text>
+      <rect x="1504" y="1716" width="342" height="42" rx="7" fill="#F8FAFC" stroke="#CBD5E1"/>
+      <text x="1520" y="1742" class="body-small">seu@email.com</text>
+      <rect x="1504" y="1772" width="342" height="42" rx="7" fill="#0F766E"/>
+      <text x="1625" y="1798" class="button">Enviar mensagem</text>
+    </g>
+
+    <g id="mobile-footer" data-name="Mobile — Rodapé">
+      <line x1="1480" y1="1850" x2="1870" y2="1850" stroke="#CBD5E1"/>
+      <text x="1504" y="1881" class="body-small">© 2026 Seu Nome · GitHub · LinkedIn</text>
+    </g>
+  </g>
+
+  <g id="navigation-flow" data-name="04 — Fluxo de navegação">
+    <text x="1950" y="150" class="frame-label">FLUXO DE NAVEGAÇÃO</text>
+    <rect x="1950" y="175" width="470" height="610" rx="12" fill="#FFFFFF" filter="url(#shadow)"/>
+    <text x="1984" y="221" class="note-title">Página única com âncoras</text>
+    <text x="1984" y="249" class="note-body">Os links do cabeçalho levam diretamente às seções.</text>
+
+    <g id="flow-nodes">
+      <rect x="1984" y="288" width="178" height="52" rx="8" fill="#D7E7E4" stroke="#0F766E"/>
+      <text x="2050" y="319" class="accent-text">INÍCIO</text>
+      <path d="M2073 340V372" stroke="#0F766E" stroke-width="2"/>
+      <path d="M2067 365L2073 372L2079 365" fill="none" stroke="#0F766E" stroke-width="2"/>
+
+      <rect x="1984" y="372" width="178" height="52" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+      <text x="2048" y="403" class="label">SOBRE</text>
+      <path d="M2073 424V456" stroke="#94A3B8" stroke-width="2"/>
+      <path d="M2067 449L2073 456L2079 449" fill="none" stroke="#94A3B8" stroke-width="2"/>
+
+      <rect x="1984" y="456" width="178" height="52" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+      <text x="2034" y="487" class="label">PROJETOS</text>
+      <path d="M2073 508V540" stroke="#94A3B8" stroke-width="2"/>
+      <path d="M2067 533L2073 540L2079 533" fill="none" stroke="#94A3B8" stroke-width="2"/>
+
+      <rect x="1984" y="540" width="178" height="52" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+      <text x="2021" y="571" class="label">EXPERIÊNCIA</text>
+      <path d="M2073 592V624" stroke="#94A3B8" stroke-width="2"/>
+      <path d="M2067 617L2073 624L2079 617" fill="none" stroke="#94A3B8" stroke-width="2"/>
+
+      <rect x="1984" y="624" width="178" height="52" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+      <text x="2038" y="655" class="label">CONTATO</text>
+    </g>
+
+    <g id="flow-notes">
+      <text x="2192" y="302" class="label">COMPORTAMENTO</text>
+      <text x="2192" y="329" class="note-small">• Rolagem suave</text>
+      <text x="2192" y="354" class="note-small">• Menu fixo</text>
+      <text x="2192" y="379" class="note-small">• Layout responsivo</text>
+      <text x="2192" y="404" class="note-small">• Links externos</text>
+      <text x="2192" y="429" class="note-small">• Formulário de contato</text>
+    </g>
+
+    <rect x="1984" y="710" width="402" height="44" rx="8" fill="#F1F5F9"/>
+    <text x="2002" y="737" class="note-small">Estrutura: Header → Main/Sections → Footer</text>
+  </g>
+
+  <g id="acceptance-checklist" data-name="05 — Checklist Lab01S01">
+    <text x="1950" y="850" class="frame-label">CHECKLIST DA ENTREGA</text>
+    <rect x="1950" y="875" width="470" height="500" rx="12" fill="#FFFFFF" filter="url(#shadow)"/>
+    <text x="1984" y="920" class="note-title">Pontos demonstrados</text>
+
+    <g transform="translate(1984 954)">
+      <rect width="28" height="28" rx="7" fill="#D7E7E4"/>
+      <path d="M8 14L12 18L21 9" fill="none" stroke="#0F766E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="44" y="12" class="label">REPOSITÓRIO GITHUB</text>
+      <text x="44" y="31" class="note-small">README inicial e estrutura do projeto</text>
+    </g>
+
+    <g transform="translate(1984 1026)">
+      <rect width="28" height="28" rx="7" fill="#D7E7E4"/>
+      <path d="M8 14L12 18L21 9" fill="none" stroke="#0F766E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="44" y="12" class="label">WIREFRAMES NO FIGMA</text>
+      <text x="44" y="31" class="note-small">Desktop e mobile em média fidelidade</text>
+    </g>
+
+    <g transform="translate(1984 1098)">
+      <rect width="28" height="28" rx="7" fill="#D7E7E4"/>
+      <path d="M8 14L12 18L21 9" fill="none" stroke="#0F766E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="44" y="12" class="label">PROTÓTIPO FRONT-END</text>
+      <text x="44" y="31" class="note-small">React, TypeScript, Tailwind e Vite</text>
+    </g>
+
+    <g transform="translate(1984 1170)">
+      <rect width="28" height="28" rx="7" fill="#D7E7E4"/>
+      <path d="M8 14L12 18L21 9" fill="none" stroke="#0F766E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="44" y="12" class="label">NAVEGAÇÃO E LAYOUT</text>
+      <text x="44" y="31" class="note-small">Cabeçalho, seções, links e rodapé</text>
+    </g>
+
+    <g transform="translate(1984 1242)">
+      <rect width="28" height="28" rx="7" fill="#D7E7E4"/>
+      <path d="M8 14L12 18L21 9" fill="none" stroke="#0F766E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="44" y="12" class="label">DOCUMENTAÇÃO</text>
+      <text x="44" y="31" class="note-small">Descrição, tecnologias e imagens</text>
+    </g>
+
+    <rect x="1984" y="1313" width="402" height="34" rx="17" fill="#0F766E"/>
+    <text x="2094" y="1335" class="button">LAB01S01 COBERTO</text>
+  </g>
+
+  <g id="figma-import-note" data-name="06 — Instrução de importação">
+    <rect x="1950" y="1436" width="470" height="242" rx="12" fill="#172033"/>
+    <text x="1984" y="1482" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">Como abrir no Figma</text>
+    <circle cx="2000" cy="1525" r="13" fill="#0F766E"/><text x="1996" y="1530" class="button">1</text>
+    <text x="2028" y="1530" font-family="Inter, Arial, sans-serif" font-size="13" fill="#CBD5E1">Crie ou abra um arquivo de Design.</text>
+    <circle cx="2000" cy="1573" r="13" fill="#0F766E"/><text x="1996" y="1578" class="button">2</text>
+    <text x="2028" y="1578" font-family="Inter, Arial, sans-serif" font-size="13" fill="#CBD5E1">Arraste este SVG para o canvas.</text>
+    <circle cx="2000" cy="1621" r="13" fill="#0F766E"/><text x="1996" y="1626" class="button">3</text>
+    <text x="2028" y="1626" font-family="Inter, Arial, sans-serif" font-size="13" fill="#CBD5E1">Desagrupe para editar as camadas.</text>
+  </g>
+</svg>
