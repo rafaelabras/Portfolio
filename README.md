@@ -37,46 +37,6 @@ O arquivo vetorial pode ser importado no Figma:
 - Git e GitHub para versionamento
 - Figma para wireframes e prototipação
 
-## Tecnologias previstas para as próximas etapas
-
-- TypeScript
-- Tailwind CSS
-- Animações com Motion
-- Alternância entre tema claro e escuro
-- Suporte a Português e Inglês
-- Integração do formulário de contato
-- Publicação na Vercel
-
-## Estrutura inicial
-
-```text
-portfolio-lab01s01/
-├── docs/
-│   ├── lab01s01-wireframes-figma.svg
-│   ├── lab01s01-wireframes-preview.png
-│   └── prototipo-inicial.png
-├── src/
-│   ├── components/
-│   │   ├── Footer.jsx
-│   │   ├── Header.jsx
-│   │   └── SectionTitle.jsx
-│   ├── data/
-│   │   └── projects.js
-│   ├── sections/
-│   │   ├── About.jsx
-│   │   ├── Contact.jsx
-│   │   ├── Experience.jsx
-│   │   ├── Hero.jsx
-│   │   └── Projects.jsx
-│   ├── App.jsx
-│   ├── main.jsx
-│   └── styles.css
-├── .gitignore
-├── index.html
-├── package.json
-└── vite.config.js
-```
-
 ## Como executar
 
 ```bash
