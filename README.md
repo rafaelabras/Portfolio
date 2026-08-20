@@ -92,15 +92,6 @@ O Vite exibirá no terminal o endereço local para visualizar o protótipo.
 npm run build
 ```
 
-## Checklist do Lab01S01
-
-- [x] Repositório GitHub com README inicial.
-- [x] Wireframes desktop e mobile em média fidelidade.
-- [x] Protótipo inicial desenvolvido com React.
-- [x] Navegação entre as seções.
-- [x] Cabeçalho, área de conteúdo e rodapé.
-- [x] README com imagens, descrição, tecnologias e estrutura inicial.
-
 ## Autor
 
-Desenvolvido por **[SEU NOME]**.
+Desenvolvido por **Guilherme Horta, Lucas Duarte, Rafael Abras**.
