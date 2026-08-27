@@ -5,7 +5,7 @@ Modelo de portfólio pessoal desenvolvido com React e Vite. O projeto usa apenas
 ## Funcionalidades
 
 - Apresentação inicial com chamadas para projetos e contato.
-- Seção “Sobre mim” com conteúdo em português e inglês.
+- Interface completa em português e inglês, controlada pelo cabeçalho.
 - Timeline de projetos gerada a partir de dados mockados.
 - Timeline de experiências com período, organização, descrição e competências.
 - Formulário de contato com validação de nome, e-mail e mensagem.
@@ -108,6 +108,10 @@ O formulário faz validações no navegador e envia uma requisição `POST` em J
 ## Modos claro e escuro
 
 O seletor no cabeçalho usa a preferência de cores do sistema na primeira visita. Quando o visitante escolhe outro modo, a seleção é armazenada em `localStorage` e reutilizada nos próximos acessos.
+
+## Idiomas
+
+O site sempre inicia em português. Os controles `PT / EN`, posicionados no grupo utilitário à direita do cabeçalho, traduzem navegação, apresentação, seções, dados mockados, formulário, validações, mensagens e rodapé sem recarregar a página. A seleção de idioma não é persistida entre acessos.
 
 O destinatário não fica gravado no código: ele é definido pela variável `CONTACT_RECIPIENT` da Vercel.
 
