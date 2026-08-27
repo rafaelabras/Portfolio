@@ -3,11 +3,11 @@ export function Hero() {
     <section id="inicio" className="hero section-block">
       <div className="container hero-grid">
         <div>
-          <p className="eyebrow">Olá, eu sou</p>
-          <h1>[SEU NOME]</h1>
-          <p className="role">Desenvolvedor de Software</p>
+          <p className="eyebrow">Olá, este é meu portfólio</p>
+          <h1>[Nome profissional]</h1>
+          <p className="role">Desenvolvedor(a) de Software</p>
           <p className="hero-description">
-            Transformo ideias em aplicações simples, funcionais e bem estruturadas.
+            Uma apresentação genérica de projetos, experiências e interesses em tecnologia.
           </p>
 
           <div className="hero-actions">

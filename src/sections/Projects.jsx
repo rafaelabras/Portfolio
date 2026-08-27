@@ -5,29 +5,27 @@ export function Projects() {
   return (
     <section id="projetos" className="section-block section-muted">
       <div className="container">
-        <SectionTitle subtitle="Primeiros projetos que serão documentados no portfólio.">
+        <SectionTitle subtitle="Uma seleção de projetos fictícios organizada por período.">
           Projetos
         </SectionTitle>
 
-        <div className="projects-grid">
+        <ol className="project-timeline" aria-label="Linha do tempo de projetos">
           {projects.map((project) => (
-            <article className="project-card" key={project.id}>
-              <div className="project-image" aria-hidden="true">
-                Prévia do projeto
-              </div>
-              <div className="project-content">
-                <span className="project-year">{project.year}</span>
+            <li className="project-timeline-item" key={project.id}>
+              <span className="project-timeline-marker" aria-hidden="true" />
+              <article className="project-card">
+                <p className="project-year">{project.period}</p>
                 <h3>{project.title}</h3>
                 <p>{project.description}</p>
-                <ul className="tag-list" aria-label="Tecnologias">
+                <ul className="tag-list" aria-label={`Tecnologias de ${project.title}`}>
                   {project.technologies.map((technology) => (
                     <li key={technology}>{technology}</li>
                   ))}
                 </ul>
-              </div>
-            </article>
+              </article>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

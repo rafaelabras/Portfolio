@@ -1,38 +1,179 @@
+import { useState } from 'react';
 import { SectionTitle } from '../components/SectionTitle';
+import { submitContact, validateContact } from '../utils/contact';
 
-export function Contact() {
+const initialValues = { name: '', email: '', message: '', website: '' };
+
+const contactMethods = [
+  { type: 'email', label: 'contato@exemplo.com' },
+  { type: 'github', label: 'GitHub' },
+  { type: 'linkedin', label: 'LinkedIn' },
+];
+
+const iconPaths = {
+  email: <path d="M3 6.5 12 13l9-6.5M5 19h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2Z" />,
+  github: <path d="M9 19c-4.5 1.4-4.5-2.5-6.2-3m12.4 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.8-1.4 5.8-6.2 0-1.4-.5-2.5-1.3-3.4.2-1-.1-2.1-.3-3.1 0 0-1-.3-3.5 1.3a12 12 0 0 0-6.4 0C6.6 2.5 5.5 2.8 5.5 2.8c-.2 1-.5 2.1-.2 3.1A4.9 4.9 0 0 0 4 9.3c0 4.8 3 5.9 5.8 6.2-.5.5-.7 1.2-.6 2V21" />,
+  linkedin: <path d="M7 9v10M7 5.5v.1M11 19v-5.5a4 4 0 0 1 8 0V19M11 9v10" />,
+};
+
+function ContactIcon({ type }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      {iconPaths[type]}
+    </svg>
+  );
+}
+
+export function Contact({ sendContact = submitContact }) {
+  const [values, setValues] = useState(initialValues);
+  const [errors, setErrors] = useState({});
+  const [submission, setSubmission] = useState({ state: 'idle', message: '' });
+
+  function handleChange(event) {
+    const { name, value } = event.target;
+    setValues((current) => ({ ...current, [name]: value }));
+    setErrors((current) => ({ ...current, [name]: undefined }));
+    if (submission.state !== 'sending') {
+      setSubmission({ state: 'idle', message: '' });
+    }
+  }
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    const nextErrors = validateContact(values);
+    setErrors(nextErrors);
+    setSubmission({ state: 'idle', message: '' });
+
+    if (Object.keys(nextErrors).length > 0) {
+      return;
+    }
+
+    setSubmission({ state: 'sending', message: '' });
+
+    try {
+      await sendContact(values);
+      setValues(initialValues);
+      setSubmission({ state: 'success', message: 'Mensagem enviada com sucesso.' });
+    } catch (error) {
+      setSubmission({
+        state: 'error',
+        message: error instanceof Error
+          ? error.message
+          : 'Não foi possível enviar a mensagem agora.',
+      });
+    }
+  }
+
   return (
     <section id="contato" className="section-block section-muted">
       <div className="container">
-        <SectionTitle subtitle="Canal inicial para contato profissional.">Contato</SectionTitle>
+        <SectionTitle subtitle="Um canal genérico para iniciar uma conversa profissional.">
+          Contato
+        </SectionTitle>
 
         <div className="contact-grid">
           <div className="contact-copy">
             <p>
-              Tem uma proposta ou projeto em mente? Entre em contato pelo formulário ou pelo
-              e-mail abaixo.
+              Tem uma proposta ou projeto em mente? Preencha o formulário para enviar uma mensagem
+              diretamente por este site.
             </p>
-            <a href="mailto:seuemail@email.com">seuemail@email.com</a>
+
+            <ul className="contact-methods" aria-label="Canais de contato demonstrativos">
+              {contactMethods.map((method) => (
+                <li key={method.type}>
+                  <span className="contact-icon"><ContactIcon type={method.type} /></span>
+                  <span>{method.label}</span>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <form className="contact-form">
-            <label htmlFor="name">Nome</label>
-            <input id="name" name="name" placeholder="Seu nome" />
+          <form className="contact-form" onSubmit={handleSubmit} noValidate>
+            <div className="form-field">
+              <label htmlFor="name">Nome</label>
+              <input
+                id="name"
+                name="name"
+                value={values.name}
+                onChange={handleChange}
+                placeholder="Seu nome"
+                autoComplete="name"
+                maxLength="100"
+                required
+                aria-invalid={Boolean(errors.name)}
+                aria-describedby={errors.name ? 'name-error' : undefined}
+              />
+              {errors.name ? <span className="field-error" id="name-error">{errors.name}</span> : null}
+            </div>
 
-            <label htmlFor="email">E-mail</label>
-            <input id="email" name="email" type="email" placeholder="seu@email.com" />
+            <div className="form-field">
+              <label htmlFor="email">E-mail</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                value={values.email}
+                onChange={handleChange}
+                placeholder="seu@email.com"
+                autoComplete="email"
+                maxLength="254"
+                required
+                aria-invalid={Boolean(errors.email)}
+                aria-describedby={errors.email ? 'email-error' : undefined}
+              />
+              {errors.email ? <span className="field-error" id="email-error">{errors.email}</span> : null}
+            </div>
 
-            <label htmlFor="message">Mensagem</label>
-            <textarea id="message" name="message" rows="4" placeholder="Como posso ajudar?" />
+            <div className="form-field">
+              <label htmlFor="message">Mensagem</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
+                value={values.message}
+                onChange={handleChange}
+                placeholder="Como posso ajudar?"
+                maxLength="5000"
+                required
+                aria-invalid={Boolean(errors.message)}
+                aria-describedby={errors.message ? 'message-error' : undefined}
+              />
+              {errors.message ? <span className="field-error" id="message-error">{errors.message}</span> : null}
+            </div>
 
-            <button className="button button-primary" type="button">
-              Enviar mensagem
+            <div className="honeypot-field" aria-hidden="true">
+              <label htmlFor="website">Website</label>
+              <input
+                id="website"
+                name="website"
+                value={values.website}
+                onChange={handleChange}
+                tabIndex="-1"
+                autoComplete="off"
+              />
+            </div>
+
+            <button
+              className="button button-primary"
+              type="submit"
+              disabled={submission.state === 'sending'}
+            >
+              {submission.state === 'sending' ? 'Enviando...' : 'Enviar mensagem'}
             </button>
-            <small>Formulário visual — integração será feita em uma etapa futura.</small>
+            <small>A mensagem será entregue diretamente ao e-mail configurado no servidor.</small>
+            {submission.state === 'success' ? (
+              <p className="form-feedback form-feedback-success" role="status">
+                {submission.message}
+              </p>
+            ) : null}
+            {submission.state === 'error' ? (
+              <p className="form-feedback form-feedback-error" role="alert">
+                {submission.message}
+              </p>
+            ) : null}
           </form>
         </div>
       </div>
     </section>
   );
 }
-

@@ -1,17 +1,27 @@
 export const projects = [
   {
     id: 1,
-    year: '2024',
-    title: 'Projeto acadêmico 01',
-    description: 'Aplicação criada para praticar estrutura de páginas, componentes e estilos.',
-    technologies: ['HTML', 'CSS', 'JavaScript'],
+    period: '2026',
+    title: 'Painel de produtividade',
+    description:
+      'Interface demonstrativa para organizar tarefas, acompanhar metas e visualizar indicadores.',
+    technologies: ['React', 'CSS', 'Vite'],
   },
   {
     id: 2,
-    year: '2025',
-    title: 'Projeto acadêmico 02',
-    description: 'Protótipo de uma aplicação web responsiva utilizando componentes React.',
-    technologies: ['React', 'Vite', 'Git'],
+    period: '2025',
+    title: 'Catálogo de cursos',
+    description:
+      'Protótipo responsivo para explorar conteúdos educacionais por categoria e nível.',
+    technologies: ['JavaScript', 'API REST', 'Git'],
+  },
+  {
+    id: 3,
+    period: '2024',
+    title: 'Portal acadêmico',
+    description:
+      'Projeto de estudo focado em estrutura semântica, componentes reutilizáveis e acessibilidade.',
+    technologies: ['HTML', 'CSS', 'Acessibilidade'],
   },
 ];
 

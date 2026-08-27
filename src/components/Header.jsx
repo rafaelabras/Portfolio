@@ -11,7 +11,7 @@ export function Header() {
     <header className="site-header">
       <div className="container header-content">
         <a className="brand" href="#inicio" aria-label="Ir para o início">
-          Seu Nome<span>.</span>
+          Portfólio<span>.</span>
         </a>
 
         <nav aria-label="Navegação principal">
