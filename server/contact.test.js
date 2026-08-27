@@ -150,6 +150,12 @@ describe('contact endpoint', () => {
       text: 'Nome: <Visitante>\nE-mail: visitante@example.com\n\nMensagem:\nOlá <strong>equipe</strong>, tudo bem?',
       html: expect.stringContaining('&lt;strong&gt;equipe&lt;/strong&gt;'),
     });
+    expect(deliveredPayload.html).toContain('<!doctype html>');
+    expect(deliveredPayload.html).toContain('<table role="presentation"');
+    expect(deliveredPayload.html).toContain('Novo contato recebido');
+    expect(deliveredPayload.html).toContain('href="mailto:visitante@example.com"');
+    expect(deliveredPayload.html).toContain('Responder a &lt;Visitante&gt;');
+    expect(deliveredPayload.html).not.toContain('<strong>equipe</strong>');
   });
 
   it('returns a generic error when the provider rejects the email', async () => {
