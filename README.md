@@ -10,6 +10,8 @@ Modelo de portfólio pessoal desenvolvido com React e Vite. O projeto usa apenas
 - Timeline de experiências com período, organização, descrição e competências.
 - Formulário de contato com validação de nome, e-mail e mensagem.
 - Envio de e-mail pelo servidor com Vercel Functions e Resend.
+- E-mail responsivo com apresentação visual, dados do remetente e ação de resposta.
+- Modos claro e escuro com preferência persistida no navegador.
 - Ícones e referências sociais demonstrativas sem URLs vinculadas.
 - Navegação por âncoras, foco visível e link para pular ao conteúdo.
 - Layout responsivo para desktop, tablet e dispositivos móveis.
@@ -101,7 +103,11 @@ npm run preview
 
 ## Como funciona o formulário
 
-O formulário faz validações no navegador e envia uma requisição `POST` em JSON para `/api/contact`. A função valida os dados novamente, bloqueia o campo antispam, escapa o conteúdo inserido pelo visitante e solicita o envio ao Resend. O visitante recebe na própria página a confirmação ou a mensagem de erro, sem depender de um aplicativo de e-mail instalado.
+O formulário faz validações no navegador e envia uma requisição `POST` em JSON para `/api/contact`. A função valida os dados novamente, bloqueia o campo antispam, escapa o conteúdo inserido pelo visitante e solicita o envio ao Resend. A mensagem recebida usa um template HTML responsivo, inclui uma versão em texto simples e oferece uma ação direta para responder ao visitante. O visitante recebe na própria página a confirmação ou a mensagem de erro, sem depender de um aplicativo de e-mail instalado.
+
+## Modos claro e escuro
+
+O seletor no cabeçalho usa a preferência de cores do sistema na primeira visita. Quando o visitante escolhe outro modo, a seleção é armazenada em `localStorage` e reutilizada nos próximos acessos.
 
 O destinatário não fica gravado no código: ele é definido pela variável `CONTACT_RECIPIENT` da Vercel.
 
