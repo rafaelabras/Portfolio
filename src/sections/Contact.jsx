@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { SectionTitle } from '../components/SectionTitle';
+import { useLanguage } from '../i18n/LanguageContext';
 import { submitContact, validateContact } from '../utils/contact';
 
 const initialValues = { name: '', email: '', message: '', website: '' };
@@ -25,60 +26,63 @@ function ContactIcon({ type }) {
 }
 
 export function Contact({ sendContact = submitContact }) {
+  const { language, content } = useLanguage();
+  const contact = content.contact;
   const [values, setValues] = useState(initialValues);
-  const [errors, setErrors] = useState({});
-  const [submission, setSubmission] = useState({ state: 'idle', message: '' });
+  const [errorFields, setErrorFields] = useState([]);
+  const [submission, setSubmission] = useState('idle');
+  const currentValidation = validateContact(values, language);
+  const errors = Object.fromEntries(
+    errorFields
+      .filter((field) => currentValidation[field])
+      .map((field) => [field, currentValidation[field]]),
+  );
 
   function handleChange(event) {
     const { name, value } = event.target;
     setValues((current) => ({ ...current, [name]: value }));
-    setErrors((current) => ({ ...current, [name]: undefined }));
-    if (submission.state !== 'sending') {
-      setSubmission({ state: 'idle', message: '' });
+    setErrorFields((current) => current.filter((field) => field !== name));
+    if (submission !== 'sending') {
+      setSubmission('idle');
     }
   }
 
   async function handleSubmit(event) {
     event.preventDefault();
-    const nextErrors = validateContact(values);
-    setErrors(nextErrors);
-    setSubmission({ state: 'idle', message: '' });
+    const nextErrors = validateContact(values, language);
+    setErrorFields(Object.keys(nextErrors));
+    setSubmission('idle');
 
     if (Object.keys(nextErrors).length > 0) {
       return;
     }
 
-    setSubmission({ state: 'sending', message: '' });
+    setSubmission('sending');
 
     try {
       await sendContact(values);
       setValues(initialValues);
-      setSubmission({ state: 'success', message: 'Mensagem enviada com sucesso.' });
-    } catch (error) {
-      setSubmission({
-        state: 'error',
-        message: error instanceof Error
-          ? error.message
-          : 'Não foi possível enviar a mensagem agora.',
-      });
+      setErrorFields([]);
+      setSubmission('success');
+    } catch {
+      setSubmission('error');
     }
   }
 
   return (
     <section id="contato" className="section-block section-muted">
       <div className="container">
-        <SectionTitle subtitle="Um canal genérico para iniciar uma conversa profissional.">
-          Contato
+        <SectionTitle subtitle={contact.subtitle}>
+          {contact.title}
         </SectionTitle>
 
         <div className="contact-grid">
           <div className="contact-copy">
             <p>
-              Tem uma proposta ou projeto em mente? Preencha o formulário para enviar uma mensagem
-              diretamente por este site.
+              {contact.intro}
             </p>
 
-            <ul className="contact-methods" aria-label="Canais de contato demonstrativos">
+            <ul className="contact-methods" aria-label={contact.methodsLabel}>
               {contactMethods.map((method) => (
                 <li key={method.type}>
                   <span className="contact-icon"><ContactIcon type={method.type} /></span>
@@ -90,13 +94,13 @@ export function Contact({ sendContact = submitContact }) {
 
           <form className="contact-form" onSubmit={handleSubmit} noValidate>
             <div className="form-field">
-              <label htmlFor="name">Nome</label>
+              <label htmlFor="name">{contact.nameLabel}</label>
               <input
                 id="name"
                 name="name"
                 value={values.name}
                 onChange={handleChange}
-                placeholder="Seu nome"
+                placeholder={contact.namePlaceholder}
                 autoComplete="name"
                 maxLength="100"
                 required
@@ -107,14 +111,14 @@ export function Contact({ sendContact = submitContact }) {
             </div>
 
             <div className="form-field">
-              <label htmlFor="email">E-mail</label>
+              <label htmlFor="email">{contact.emailLabel}</label>
               <input
                 id="email"
                 name="email"
                 type="email"
                 value={values.email}
                 onChange={handleChange}
-                placeholder="seu@email.com"
+                placeholder={contact.emailPlaceholder}
                 autoComplete="email"
                 maxLength="254"
                 required
@@ -125,14 +129,14 @@ export function Contact({ sendContact = submitContact }) {
             </div>
 
             <div className="form-field">
-              <label htmlFor="message">Mensagem</label>
+              <label htmlFor="message">{contact.messageLabel}</label>
               <textarea
                 id="message"
                 name="message"
                 rows="5"
                 value={values.message}
                 onChange={handleChange}
-                placeholder="Como posso ajudar?"
+                placeholder={contact.messagePlaceholder}
                 maxLength="5000"
                 required
                 aria-invalid={Boolean(errors.message)}
@@ -142,7 +146,7 @@ export function Contact({ sendContact = submitContact }) {
             </div>
 
             <div className="honeypot-field" aria-hidden="true">
-              <label htmlFor="website">Website</label>
+              <label htmlFor="website">{contact.websiteLabel}</label>
               <input
                 id="website"
                 name="website"
@@ -156,19 +160,19 @@ export function Contact({ sendContact = submitContact }) {
             <button
               className="button button-primary"
               type="submit"
-              disabled={submission.state === 'sending'}
+              disabled={submission === 'sending'}
             >
-              {submission.state === 'sending' ? 'Enviando...' : 'Enviar mensagem'}
+              {submission === 'sending' ? contact.sending : contact.send}
             </button>
-            <small>A mensagem será entregue diretamente ao e-mail configurado no servidor.</small>
-            {submission.state === 'success' ? (
+            <small>{contact.deliveryNote}</small>
+            {submission === 'success' ? (
               <p className="form-feedback form-feedback-success" role="status">
-                {submission.message}
+                {contact.success}
               </p>
             ) : null}
-            {submission.state === 'error' ? (
+            {submission === 'error' ? (
               <p className="form-feedback form-feedback-error" role="alert">
-                {submission.message}
+                {contact.error}
               </p>
             ) : null}
           </form>

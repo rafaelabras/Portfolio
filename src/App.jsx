@@ -5,12 +5,15 @@ import { Contact } from './sections/Contact';
 import { Experience } from './sections/Experience';
 import { Hero } from './sections/Hero';
 import { Projects } from './sections/Projects';
+import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
 
-export default function App() {
+function Portfolio() {
+  const { content } = useLanguage();
+
   return (
     <div className="site-shell">
       <a className="skip-link" href="#conteudo">
-        Pular para o conteúdo
+        {content.app.skipToContent}
       </a>
 
       <Header />
@@ -25,6 +28,14 @@ export default function App() {
 
       <Footer />
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <LanguageProvider>
+      <Portfolio />
+    </LanguageProvider>
   );
 }
 

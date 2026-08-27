@@ -32,6 +32,16 @@ describe('validateContact', () => {
       message: 'A mensagem deve ter no máximo 5.000 caracteres.',
     });
   });
+
+  it('returns validation guidance in English when requested', () => {
+    expect(
+      contact.validateContact({ name: '', email: 'invalid', message: 'short' }, 'en'),
+    ).toEqual({
+      name: 'Enter your name.',
+      email: 'Enter a valid email.',
+      message: 'The message must be at least 10 characters.',
+    });
+  });
 });
 
 describe('submitContact', () => {

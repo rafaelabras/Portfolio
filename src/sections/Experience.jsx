@@ -1,15 +1,20 @@
 import { SectionTitle } from '../components/SectionTitle';
-import { experiences } from '../data/experiences';
+import { experiencesByLanguage } from '../data/experiences';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export function Experience() {
+  const { language, content } = useLanguage();
+  const experiences = experiencesByLanguage[language];
+  const section = content.experience;
+
   return (
     <section id="experiencia" className="section-block">
       <div className="container narrow-container">
-        <SectionTitle subtitle="Vivências fictícias organizadas de forma cronológica.">
-          Experiência
+        <SectionTitle subtitle={section.subtitle}>
+          {section.title}
         </SectionTitle>
 
-        <ol className="timeline" aria-label="Linha do tempo de experiências">
+        <ol className="timeline" aria-label={section.timelineLabel}>
           {experiences.map((experience) => (
             <li key={experience.id}>
               <article className="timeline-item">
@@ -20,7 +25,7 @@ export function Experience() {
                 <p>{experience.description}</p>
                 <ul
                   className="tag-list"
-                  aria-label={`Competências de ${experience.role}`}
+                  aria-label={`${section.skillsLabel} ${experience.role}`}
                 >
                   {experience.skills.map((skill) => (
                     <li key={skill}>{skill}</li>

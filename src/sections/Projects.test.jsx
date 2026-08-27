@@ -4,10 +4,11 @@ import '@testing-library/jest-dom/vitest';
 import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { Projects } from './Projects';
+import { LanguageProvider } from '../i18n/LanguageContext';
 
 describe('Projects', () => {
   it('renders every mocked project as an unlinked timeline item', () => {
-    render(<Projects />);
+    render(<LanguageProvider><Projects /></LanguageProvider>);
 
     const timeline = screen.getByRole('list', { name: 'Linha do tempo de projetos' });
     const items = within(timeline).getAllByRole('article');

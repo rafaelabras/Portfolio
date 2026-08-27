@@ -32,7 +32,12 @@ function ThemeIcon({ theme }) {
   );
 }
 
-export function ThemeToggle() {
+const defaultLabels = {
+  enableLight: 'Ativar modo claro',
+  enableDark: 'Ativar modo escuro',
+};
+
+export function ThemeToggle({ labels = defaultLabels }) {
   const [theme, setTheme] = useState(getPreferredTheme);
 
   useEffect(() => {
@@ -51,7 +56,7 @@ export function ThemeToggle() {
     }
   }
 
-  const nextThemeLabel = theme === 'dark' ? 'Ativar modo claro' : 'Ativar modo escuro';
+  const nextThemeLabel = theme === 'dark' ? labels.enableLight : labels.enableDark;
 
   return (
     <button className="theme-toggle" type="button" onClick={toggleTheme} aria-label={nextThemeLabel} title={nextThemeLabel}>

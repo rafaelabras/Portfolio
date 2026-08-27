@@ -5,13 +5,24 @@ import { act, cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
 import { Contact } from './Contact';
+import { LanguageToggle } from '../components/LanguageToggle';
+import { LanguageProvider } from '../i18n/LanguageContext';
 
 afterEach(cleanup);
 
 describe('Contact', () => {
+  function renderContact(props = {}) {
+    return render(
+      <LanguageProvider>
+        <LanguageToggle />
+        <Contact {...props} />
+      </LanguageProvider>,
+    );
+  }
+
   it('shows accessible errors and keeps generic social references unlinked', async () => {
     const user = userEvent.setup();
-    render(<Contact />);
+    renderContact();
 
     await user.click(screen.getByRole('button', { name: 'Enviar mensagem' }));
 
@@ -34,7 +45,7 @@ describe('Contact', () => {
         resolveDelivery = resolve;
       });
     };
-    render(<Contact sendContact={sendContact} />);
+    renderContact({ sendContact });
 
     await user.type(screen.getByLabelText('Nome'), 'Pessoa Exemplo');
     await user.type(screen.getByLabelText('E-mail'), 'pessoa@exemplo.com');
@@ -62,7 +73,7 @@ describe('Contact', () => {
     const sendContact = async () => {
       throw new Error('Não foi possível enviar a mensagem agora.');
     };
-    render(<Contact sendContact={sendContact} />);
+    renderContact({ sendContact });
 
     await user.type(screen.getByLabelText('Nome'), 'Pessoa Exemplo');
     await user.type(screen.getByLabelText('E-mail'), 'pessoa@exemplo.com');
@@ -74,5 +85,31 @@ describe('Contact', () => {
     );
     expect(screen.getByLabelText('Nome')).toHaveValue('Pessoa Exemplo');
     expect(screen.getByLabelText('Mensagem')).toHaveValue('Mensagem que deve ser preservada.');
+  });
+
+  it('translates validation and keeps typed values when the language changes', async () => {
+    const user = userEvent.setup();
+    renderContact();
+
+    await user.type(screen.getByLabelText('Nome'), 'Example Person');
+    await user.click(screen.getByRole('button', { name: 'English' }));
+    await user.click(screen.getByRole('button', { name: 'Send message' }));
+
+    expect(screen.getByLabelText('Name')).toHaveValue('Example Person');
+    expect(screen.getByLabelText('Email')).toHaveAccessibleDescription('Enter your email.');
+    expect(screen.getByLabelText('Message')).toHaveAccessibleDescription('Write a message.');
+  });
+
+  it('shows the successful delivery state in English', async () => {
+    const user = userEvent.setup();
+    renderContact({ sendContact: async () => ({ ok: true }) });
+
+    await user.click(screen.getByRole('button', { name: 'English' }));
+    await user.type(screen.getByLabelText('Name'), 'Example Person');
+    await user.type(screen.getByLabelText('Email'), 'person@example.com');
+    await user.type(screen.getByLabelText('Message'), 'I would like to discuss a project.');
+    await user.click(screen.getByRole('button', { name: 'Send message' }));
+
+    expect(await screen.findByRole('status')).toHaveTextContent('Message sent successfully.');
   });
 });

@@ -1,15 +1,20 @@
 import { SectionTitle } from '../components/SectionTitle';
-import { projects } from '../data/projects';
+import { projectsByLanguage } from '../data/projects';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export function Projects() {
+  const { language, content } = useLanguage();
+  const projects = projectsByLanguage[language];
+  const section = content.projects;
+
   return (
     <section id="projetos" className="section-block section-muted">
       <div className="container">
-        <SectionTitle subtitle="Uma seleção de projetos fictícios organizada por período.">
-          Projetos
+        <SectionTitle subtitle={section.subtitle}>
+          {section.title}
         </SectionTitle>
 
-        <ol className="project-timeline" aria-label="Linha do tempo de projetos">
+        <ol className="project-timeline" aria-label={section.timelineLabel}>
           {projects.map((project) => (
             <li className="project-timeline-item" key={project.id}>
               <span className="project-timeline-marker" aria-hidden="true" />
@@ -17,7 +22,7 @@ export function Projects() {
                 <p className="project-year">{project.period}</p>
                 <h3>{project.title}</h3>
                 <p>{project.description}</p>
-                <ul className="tag-list" aria-label={`Tecnologias de ${project.title}`}>
+                <ul className="tag-list" aria-label={`${section.technologiesLabel} ${project.title}`}>
                   {project.technologies.map((technology) => (
                     <li key={technology}>{technology}</li>
                   ))}

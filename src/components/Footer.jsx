@@ -1,9 +1,13 @@
+import { useLanguage } from '../i18n/LanguageContext';
+
 export function Footer() {
+  const { content } = useLanguage();
+
   return (
-    <footer className="site-footer">
+    <footer className="site-footer" aria-label={content.footer.label}>
       <div className="container footer-content">
-        <p>© 2026 Portfólio modelo. Conteúdo demonstrativo.</p>
-        <div className="footer-links" aria-label="Perfis demonstrativos">
+        <p>{content.footer.copyright}</p>
+        <div className="footer-links" aria-label={content.footer.profilesLabel}>
           <span>GitHub</span>
           <span>LinkedIn</span>
         </div>
