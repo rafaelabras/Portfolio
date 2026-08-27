@@ -1,3 +1,5 @@
+import { ThemeToggle } from './ThemeToggle';
+
 const navigation = [
   { label: 'Início', href: '#inicio' },
   { label: 'Sobre', href: '#sobre' },
@@ -14,15 +16,18 @@ export function Header() {
           Portfólio<span>.</span>
         </a>
 
-        <nav aria-label="Navegação principal">
-          <ul className="navigation">
-            {navigation.map((item) => (
-              <li key={item.href}>
-                <a href={item.href}>{item.label}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <div className="header-actions">
+          <nav aria-label="Navegação principal">
+            <ul className="navigation">
+              {navigation.map((item) => (
+                <li key={item.href}>
+                  <a href={item.href}>{item.label}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <ThemeToggle />
+        </div>
       </div>
     </header>
   );
