@@ -5,28 +5,45 @@ import { submitContact, validateContact } from '../utils/contact';
 
 const initialValues = { name: '', email: '', message: '', website: '' };
 
+// TODO(lucas): substituir pelos perfis reais quando disponíveis.
+const LUCAS_GITHUB_URL = 'https://github.com/lucasduarte';
+const LUCAS_LINKEDIN_URL = 'https://www.linkedin.com/in/lucas-duarte';
+
 const contactMethods = [
   {
     type: 'email',
-    label: 'guilhermehdias2007@gmail.com',
-    href: 'mailto:guilhermehdias2007@gmail.com',
+    label: 'lucasbatistasuarte@gmail.com',
+    href: 'mailto:lucasbatistasuarte@gmail.com',
+  },
+  {
+    type: 'whatsapp',
+    label: '+55 (31) 98267-8631',
+    href: 'https://wa.me/5531982678631',
+    external: true,
   },
   {
     type: 'github',
     label: 'GitHub',
-    href: 'https://github.com/GuilhermeHortaDias',
+    href: LUCAS_GITHUB_URL,
     external: true,
   },
   {
     type: 'linkedin',
     label: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/guilherme-horta-dias-54283b248/',
+    href: LUCAS_LINKEDIN_URL,
     external: true,
   },
 ];
 
 const iconPaths = {
   email: <path d="M3 6.5 12 13l9-6.5M5 19h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2Z" />,
+  whatsapp: (
+    <path
+      d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.2 22l5.3-1.4A9.7 9.7 0 1 0 12 2.2Zm0 1.8a8 8 0 0 1 0 16 8 8 0 0 1-4-1.1l-.4-.2-3 .8.8-2.9-.2-.4A8 8 0 0 1 12 4Zm-3.3 3.6c-.2 0-.5.1-.7.3-.2.2-.7.7-.7 1.6s.7 1.9.8 2c.1.2 1.4 2.2 3.4 3 1.7.7 2 .6 2.4.5.4 0 1.2-.5 1.4-1 .2-.5.2-.9.1-1 0-.1-.2-.2-.5-.3l-1.5-.7c-.2-.1-.4-.1-.5.1l-.6.8c-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2-1.3-.8-.7-1.3-1.5-1.4-1.7-.1-.2 0-.4.1-.5l.4-.5c.1-.2.1-.3 0-.5l-.6-1.5c-.2-.4-.4-.4-.5-.4h-.1Z"
+      fill="currentColor"
+      stroke="none"
+    />
+  ),
   github: <path d="M9 19c-4.5 1.4-4.5-2.5-6.2-3m12.4 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.8-1.4 5.8-6.2 0-1.4-.5-2.5-1.3-3.4.2-1-.1-2.1-.3-3.1 0 0-1-.3-3.5 1.3a12 12 0 0 0-6.4 0C6.6 2.5 5.5 2.8 5.5 2.8c-.2 1-.5 2.1-.2 3.1A4.9 4.9 0 0 0 4 9.3c0 4.8 3 5.9 5.8 6.2-.5.5-.7 1.2-.6 2V21" />,
   linkedin: <path d="M7 9v10M7 5.5v.1M11 19v-5.5a4 4 0 0 1 8 0V19M11 9v10" />,
 };
