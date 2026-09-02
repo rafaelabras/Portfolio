@@ -4,6 +4,33 @@ import http from 'node:http';
 import { Resend } from 'resend';
 import { createContactHandler } from './contact.js';
 
+function loadEnvFile() {
+  const envPath = path.resolve(process.cwd(), '.env');
+  if (!fs.existsSync(envPath)) {
+    return;
+  }
+
+  for (const line of fs.readFileSync(envPath, 'utf-8').split('\n')) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) {
+      continue;
+    }
+
+    const separator = trimmed.indexOf('=');
+    if (separator === -1) {
+      continue;
+    }
+
+    const name = trimmed.slice(0, separator).trim();
+    const value = trimmed.slice(separator + 1).trim();
+    if (!(name in process.env)) {
+      process.env[name] = value;
+    }
+  }
+}
+
+loadEnvFile();
+
 const PORT = Number(process.env.PORT ?? 3000);
 const DIST_DIR = path.resolve(process.cwd(), 'dist');
 const resend = new Resend(process.env.RESEND_API_KEY);
@@ -48,19 +75,17 @@ function readBody(request) {
   });
 }
 
-function serveFile(filePath, response) {
-  const extension = path.extname(filePath).toLowerCase();
-  const contentType = MIME_TYPES[extension] ?? 'application/octet-stream';
-  response.writeHead(200, {
-    'Content-Type': contentType,
-    'Cache-Control': extension === '.html' ? 'no-cache' : 'public, max-age=31536000, immutable',
-  });
-  fs.createReadStream(filePath).pipe(response);
-}
-
 const server = http.createServer(async (request, response) => {
   const url = new URL(request.url, `http://${request.headers.host ?? 'localhost'}`);
-  const pathname = decodeURIComponent(url.pathname);
+
+  let pathname;
+  try {
+    pathname = decodeURIComponent(url.pathname);
+  } catch {
+    response.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+    response.end('Bad request.');
+    return;
+  }
 
   if (pathname === '/api/contact') {
     if (request.method !== 'POST') {
@@ -104,7 +129,7 @@ const server = http.createServer(async (request, response) => {
   }
 
   let target = path.normalize(path.join(DIST_DIR, pathname));
-  if (!target.startsWith(DIST_DIR)) {
+  if (target !== DIST_DIR && !target.startsWith(DIST_DIR + path.sep)) {
     response.writeHead(403);
     response.end();
     return;
@@ -123,6 +148,31 @@ const server = http.createServer(async (request, response) => {
   serveFile(target, response);
 });
 
+function serveFile(filePath, response) {
+  const extension = path.extname(filePath).toLowerCase();
+  const contentType = MIME_TYPES[extension] ?? 'application/octet-stream';
+  response.writeHead(200, {
+    'Content-Type': contentType,
+    'Cache-Control': extension === '.html' ? 'no-cache' : 'public, max-age=31536000, immutable',
+  });
+  const stream = fs.createReadStream(filePath);
+  stream.on('error', () => {
+    if (!response.headersSent) {
+      response.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
+    }
+    response.end('Server error.');
+  });
+  stream.pipe(response);
+}
+
 server.listen(PORT, () => {
-  console.log(`Portfolio server listening on http://0.0.0.0:${PORT}`);
+  console.log(`Portfolio server listening on port ${PORT}`);
 });
+
+function shutdown() {
+  server.close(() => process.exit(0));
+  setTimeout(() => process.exit(0), 5000).unref();
+}
+
+process.on('SIGTERM', shutdown);
+process.on('SIGINT', shutdown);

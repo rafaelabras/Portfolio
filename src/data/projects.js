@@ -5,7 +5,6 @@ export const projectsByLanguage = {
   pt: [
     {
       id: 1,
-      year: 2025,
       period: '2025',
       title: 'Alimentação para Todos',
       description: 'Liderança de uma equipe de 7 desenvolvedores com metodologia Scrum para criar uma plataforma de doações. Desenvolvimento do sistema de cadastro e integração de APIs para ONGs e doadores.',
@@ -16,7 +15,6 @@ export const projectsByLanguage = {
   en: [
     {
       id: 1,
-      year: 2025,
       period: '2025',
       title: 'Alimentação para Todos',
       description: 'Led a team of 7 developers using the Scrum methodology to build a donation platform. Developed the registration system and API integration for NGOs and donors.',
