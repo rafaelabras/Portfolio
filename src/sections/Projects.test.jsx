@@ -7,20 +7,27 @@ import { Projects } from './Projects';
 import { LanguageProvider } from '../i18n/LanguageContext';
 
 describe('Projects', () => {
-  it('renders the donation platform project with repository link', () => {
+  it('renders the projects timeline with repository links', () => {
     render(<LanguageProvider><Projects /></LanguageProvider>);
 
     const timeline = screen.getByRole('list', { name: 'Linha do tempo de projetos e experiências' });
     const items = within(timeline).getAllByRole('article');
 
-    expect(items).toHaveLength(1);
-    expect(within(items[0]).getByRole('heading', { name: 'Alimentação para Todos' })).toBeInTheDocument();
-    expect(within(items[0]).getByText(/Liderança de uma equipe de 7 desenvolvedores/)).toBeInTheDocument();
-    expect(within(items[0]).getByText('Integração de APIs')).toBeInTheDocument();
+    expect(items).toHaveLength(4);
 
-    const repository = within(items[0]).getByRole('link', { name: 'Repositório no GitHub' });
-    expect(repository).toHaveAttribute('href', 'https://github.com/lucasduarte/alimentacao-para-todos');
-    expect(repository).toHaveAttribute('target', '_blank');
-    expect(repository).toHaveAttribute('rel', 'noopener noreferrer');
+    const autoQuotes = within(items[0]).getByRole('heading', { name: 'Auto_Quotes' });
+    expect(autoQuotes).toBeInTheDocument();
+    expect(within(items[0]).getByText(/geração automática de cotações/)).toBeInTheDocument();
+
+    const autoQuotesRepository = within(items[0]).getByRole('link', { name: 'Repositório no GitHub' });
+    expect(autoQuotesRepository).toHaveAttribute('href', 'https://github.com/caslulu/Auto_Quotes');
+    expect(autoQuotesRepository).toHaveAttribute('target', '_blank');
+    expect(autoQuotesRepository).toHaveAttribute('rel', 'noopener noreferrer');
+
+    expect(within(items[1]).getByRole('heading', { name: 'Alimentação para Todos' })).toBeInTheDocument();
+    expect(within(items[1]).queryByRole('link')).not.toBeInTheDocument();
+
+    const efinance = within(items[3]).getByRole('link', { name: 'Repositório no GitHub' });
+    expect(efinance).toHaveAttribute('href', 'https://github.com/caslulu/efinance');
   });
 });

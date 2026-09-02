@@ -21,14 +21,14 @@ describe('App', () => {
 
     const footer = screen.getByRole('contentinfo');
     const github = within(footer).getByRole('link', { name: 'GitHub' });
-    expect(github).toHaveAttribute('href', 'https://github.com/lucasduarte');
+    expect(github).toHaveAttribute('href', 'https://github.com/caslulu');
     expect(github).toHaveAttribute('target', '_blank');
     expect(github).toHaveAttribute('rel', 'noopener noreferrer');
 
     const linkedin = within(footer).getByRole('link', { name: 'LinkedIn' });
     expect(linkedin).toHaveAttribute(
       'href',
-      'https://www.linkedin.com/in/lucas-duarte',
+      'https://www.linkedin.com/in/lucasduarteedev/',
     );
     expect(linkedin).toHaveAttribute('target', '_blank');
     expect(linkedin).toHaveAttribute('rel', 'noopener noreferrer');
@@ -44,7 +44,9 @@ describe('App', () => {
     expect(screen.getByText('Software Developer | Process Automation and Artificial Intelligence')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'View projects and experience' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Projects and Experience' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Auto_Quotes' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Alimentação para Todos' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'eFinance' })).toBeInTheDocument();
     expect(screen.getByRole('list', { name: 'Projects and experience timeline' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Professional Experience' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Software Developer / Automation' })).toBeInTheDocument();

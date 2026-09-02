@@ -45,14 +45,14 @@ describe('Contact', () => {
     expect(whatsapp).toHaveAttribute('rel', 'noopener noreferrer');
 
     const github = screen.getByRole('link', { name: 'GitHub' });
-    expect(github).toHaveAttribute('href', 'https://github.com/lucasduarte');
+    expect(github).toHaveAttribute('href', 'https://github.com/caslulu');
     expect(github).toHaveAttribute('target', '_blank');
     expect(github).toHaveAttribute('rel', 'noopener noreferrer');
 
     const linkedin = screen.getByRole('link', { name: 'LinkedIn' });
     expect(linkedin).toHaveAttribute(
       'href',
-      'https://www.linkedin.com/in/lucas-duarte',
+      'https://www.linkedin.com/in/lucasduarteedev/',
     );
     expect(linkedin).toHaveAttribute('target', '_blank');
     expect(linkedin).toHaveAttribute('rel', 'noopener noreferrer');
