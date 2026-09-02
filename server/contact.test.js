@@ -38,7 +38,7 @@ function createResponse() {
 
 function createHandler(overrides = {}) {
   return createContactHandler({
-    recipient: 'guilhermehdias2007@gmail.com',
+    recipient: 'lucasbatistasuarte@gmail.com',
     fromEmail: 'Portfolio <onboarding@resend.dev>',
     sendEmail: async () => ({ data: { id: 'email_123' }, error: null }),
     ...overrides,
@@ -144,7 +144,7 @@ describe('contact endpoint', () => {
     expect(response.body).toEqual({ ok: true });
     expect(deliveredPayload).toEqual({
       from: 'Portfolio <onboarding@resend.dev>',
-      to: ['guilhermehdias2007@gmail.com'],
+      to: ['lucasbatistasuarte@gmail.com'],
       replyTo: 'visitante@example.com',
       subject: 'Contato do portfólio — <Visitante>',
       text: 'Nome: <Visitante>\nE-mail: visitante@example.com\n\nMensagem:\nOlá <strong>equipe</strong>, tudo bem?',

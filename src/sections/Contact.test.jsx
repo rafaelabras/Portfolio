@@ -34,20 +34,25 @@ describe('Contact', () => {
   it('provides the real email and professional profile links', () => {
     renderContact();
 
-    expect(screen.getByRole('link', { name: 'guilhermehdias2007@gmail.com' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'lucasbatistasuarte@gmail.com' })).toHaveAttribute(
       'href',
-      'mailto:guilhermehdias2007@gmail.com',
+      'mailto:lucasbatistasuarte@gmail.com',
     );
 
+    const whatsapp = screen.getByRole('link', { name: '+55 (31) 98267-8631' });
+    expect(whatsapp).toHaveAttribute('href', 'https://wa.me/5531982678631');
+    expect(whatsapp).toHaveAttribute('target', '_blank');
+    expect(whatsapp).toHaveAttribute('rel', 'noopener noreferrer');
+
     const github = screen.getByRole('link', { name: 'GitHub' });
-    expect(github).toHaveAttribute('href', 'https://github.com/GuilhermeHortaDias');
+    expect(github).toHaveAttribute('href', 'https://github.com/lucasduarte');
     expect(github).toHaveAttribute('target', '_blank');
     expect(github).toHaveAttribute('rel', 'noopener noreferrer');
 
     const linkedin = screen.getByRole('link', { name: 'LinkedIn' });
     expect(linkedin).toHaveAttribute(
       'href',
-      'https://www.linkedin.com/in/guilherme-horta-dias-54283b248/',
+      'https://www.linkedin.com/in/lucas-duarte',
     );
     expect(linkedin).toHaveAttribute('target', '_blank');
     expect(linkedin).toHaveAttribute('rel', 'noopener noreferrer');
