@@ -1,18 +1,20 @@
 # Portfólio pessoal em React
 
-Portfólio profissional de Guilherme Horta Dias, Product Owner e estudante de Engenharia de Software na PUC Minas. O conteúdo apresenta sua formação, trajetória na Supermix, atuação no SIAC Web e interesse na integração entre produto, negócio, processos, tecnologia e inteligência artificial.
+Portfólio profissional de **Lucas Duarte**, desenvolvedor de software com foco em automação de processos e inteligência artificial, estudante de Engenharia de Software na PUC Minas. O conteúdo apresenta sua formação, experiências com RAG, n8n e desenvolvimento full-stack, o projeto Alimentação para Todos e seus canais de contato.
+
+Site publicado: [aula.lucappis.tech](https://aula.lucappis.tech)
 
 ## Funcionalidades
 
 - Apresentação inicial com chamadas para projetos e contato.
 - Interface completa em português e inglês, controlada pelo cabeçalho.
-- Timeline de projetos e experiências profissionais, com destaque para o SIAC Web.
-- Timeline da trajetória profissional na Supermix, com período, função, descrição e competências.
+- Timeline de projetos com link para o repositório no GitHub.
+- Timeline de experiências profissionais, com período, função, descrição e competências.
 - Formulário de contato com validação de nome, e-mail e mensagem.
-- Envio de e-mail pelo servidor com Vercel Functions e Resend.
+- Envio de e-mail pelo servidor com Resend.
 - E-mail responsivo com apresentação visual, dados do remetente e ação de resposta.
 - Modos claro e escuro com preferência persistida no navegador.
-- Ícones com acesso ao e-mail e aos perfis profissionais no GitHub e LinkedIn.
+- Ícones com acesso ao e-mail, WhatsApp e aos perfis profissionais no GitHub e LinkedIn.
 - Navegação por âncoras, foco visível e link para pular ao conteúdo.
 - Layout responsivo para desktop, tablet e dispositivos móveis.
 - Testes automatizados dos principais comportamentos.
@@ -23,29 +25,42 @@ Portfólio profissional de Guilherme Horta Dias, Product Owner e estudante de En
 - Vite 6
 - JavaScript com JSX
 - CSS responsivo
+- Node.js (servidor de aplicação em produção)
 - Vitest
 - Testing Library
 - jsdom
-- Vercel Functions
 - Resend
+
+## Dependências e frameworks
+
+| Dependência | Papel no projeto |
+| --- | --- |
+| `react`, `react-dom` | Biblioteca de interface e renderização |
+| `resend` | Envio do e-mail do formulário de contato |
+| `vite`, `@vitejs/plugin-react` | Build e servidor de desenvolvimento |
+| `vitest`, `jsdom`, `@testing-library/*` | Testes automatizados |
 
 ## Estrutura principal
 
 ```text
 api/
-└── contact.js        # Endpoint serverless publicado pela Vercel
+└── contact.js        # Endpoint serverless (formato Vercel Functions)
 server/
 ├── contact.js        # Validação e montagem segura do e-mail
-└── contact.test.js   # Testes do endpoint
+├── contact.test.js   # Testes do endpoint
+└── server.js         # Servidor de produção: arquivos estáticos + /api/contact
 src/
 ├── components/       # Cabeçalho, rodapé e componentes compartilhados
-├── data/             # Projetos e experiências profissionais em PT e EN
-├── sections/         # Seções principais do portfólio
-├── utils/            # Validação e cliente HTTP do formulário
-├── App.jsx           # Composição da página
-├── main.jsx          # Inicialização do React
-└── styles.css        # Estilos globais e responsivos
-.env.example          # Exemplo das variáveis necessárias
+├── data/              # Projetos e experiências profissionais em PT e EN
+├── i18n/              # Contexto de idioma e traduções
+├── sections/          # Seções principais do portfólio
+├── utils/             # Validação e cliente HTTP do formulário
+├── App.jsx            # Composição da página
+├── main.jsx           # Inicialização do React
+└── styles.css         # Estilos globais e responsivos
+Dockerfile            # Build do front e imagem de produção
+docker-compose.yml     # Orquestração do container na VPS
+.env.example           # Exemplo das variáveis necessárias
 ```
 
 Os arquivos de teste ficam próximos dos componentes e utilitários correspondentes, usando o sufixo `.test.jsx` ou `.test.js`.
@@ -60,6 +75,8 @@ Os arquivos de teste ficam próximos dos componentes e utilitários corresponden
 Clone o repositório, acesse sua pasta e instale as dependências:
 
 ```bash
+git clone -b lucas https://github.com/rafaelabras/Portfolio.git
+cd Portfolio
 npm install
 ```
 
@@ -73,10 +90,11 @@ npm run dev
 
 O Vite informará no terminal o endereço local da aplicação.
 
-Para testar também o endpoint `/api/contact` localmente, configure as variáveis descritas abaixo e execute o projeto pela Vercel CLI:
+Para testar também o endpoint `/api/contact` localmente, copie `.env.example` para `.env`, preencha as variáveis e execute o servidor de produção local:
 
 ```bash
-npx vercel dev
+npm run build
+npm run start
 ```
 
 ## Testes
@@ -98,12 +116,16 @@ npm run build
 Para visualizar o build localmente:
 
 ```bash
-npm run preview
+npm run start
 ```
+
+O comando `npm run start` sobe o servidor em `server/server.js`, que entrega os arquivos de `dist/` e expõe `POST /api/contact` na mesma origem, evitando problemas de CORS.
 
 ## Como funciona o formulário
 
-O formulário faz validações no navegador e envia uma requisição `POST` em JSON para `/api/contact`. A função valida os dados novamente, bloqueia o campo antispam, escapa o conteúdo inserido pelo visitante e solicita o envio ao Resend. A mensagem recebida usa um template HTML responsivo, inclui uma versão em texto simples e oferece uma ação direta para responder ao visitante. O visitante recebe na própria página a confirmação ou a mensagem de erro, sem depender de um aplicativo de e-mail instalado.
+O formulário faz validações no navegador e envia uma requisição `POST` em JSON para `/api/contact`. O servidor valida os dados novamente, bloqueia o campo antispam, escapa o conteúdo inserido pelo visitante e solicita o envio ao Resend. A mensagem recebida usa um template HTML responsivo, inclui uma versão em texto simples e oferece uma ação direta para responder ao visitante. O visitante recebe na própria página a confirmação ou a mensagem de erro, sem depender de um aplicativo de e-mail instalado.
+
+O destinatário não fica gravado no código: ele é definido pela variável de ambiente `CONTACT_RECIPIENT`.
 
 ## Modos claro e escuro
 
@@ -113,34 +135,39 @@ O seletor no cabeçalho usa a preferência de cores do sistema na primeira visit
 
 O site sempre inicia em português. Os controles `PT / EN`, posicionados no grupo utilitário à direita do cabeçalho, traduzem navegação, apresentação, formação, projetos, experiências, formulário, validações, mensagens e rodapé sem recarregar a página. A seleção de idioma não é persistida entre acessos.
 
-O destinatário não fica gravado no código: ele é definido pela variável `CONTACT_RECIPIENT` da Vercel.
-
 ## Configuração do envio de e-mail
 
 As variáveis necessárias estão documentadas em `.env.example`:
 
 - `RESEND_API_KEY`: chave secreta da API do Resend. Nunca publique esse valor no Git.
-- `CONTACT_RECIPIENT`: endereço que recebe as mensagens do formulário.
-- `CONTACT_FROM_EMAIL`: remetente verificado no Resend. Para testes iniciais, pode ser usado `Portfolio <onboarding@resend.dev>` dentro das restrições da conta.
+- `CONTACT_RECIPIENT`: endereço que recebe as mensagens do formulário (`lucasbatistasuarte@gmail.com`).
+- `CONTACT_FROM_EMAIL`: remetente verificado no Resend. Para testes iniciais, pode ser usado `Portfolio <onboarding@resend.dev>` — nesse modo o Resend entrega apenas para o e-mail dono da conta.
 
-Depois de autenticar a Vercel CLI, vincule o diretório ao projeto e configure o ambiente de produção:
+Crie uma conta no [Resend](https://resend.com) com o e-mail `lucasbatistasuarte@gmail.com`, gere uma chave de API e configure o `.env` (local) ou o `docker-compose.yml`/ambiente da VPS (produção) com os três valores.
+
+## Hospedagem na nuvem
+
+O site está publicado em [aula.lucappis.tech](https://aula.lucappis.tech), servido por uma VPS Ubuntu com:
+
+- **Docker**: o container `portfolio-lucas` sobe o servidor Node (`server/server.js`), que serve o build do Vite e a API de contato na porta 3000 interna, publicada apenas em `127.0.0.1:3400`.
+- **nginx**: proxy reverso com HTTPS, terminando TLS para o domínio `aula.lucappis.tech` e repassando para o container.
+- **Let's Encrypt (Certbot)**: emissão e renovação automática do certificado.
+
+### Atualizar o deploy
+
+Na VPS, dentro da pasta do projeto:
 
 ```bash
-npx vercel link --yes --project portfoliolabsoftware
-npx vercel env add RESEND_API_KEY production --sensitive
-npx vercel env add CONTACT_RECIPIENT production
-npx vercel env add CONTACT_FROM_EMAIL production
-npx vercel --prod
+git fetch origin && git checkout lucas && git pull origin lucas
+docker compose up -d --build
 ```
-
-Para trocar o e-mail recebedor, altere somente `CONTACT_RECIPIENT` nas configurações do projeto na Vercel, ou remova e adicione novamente essa variável pela CLI. Em seguida, faça um novo deploy para aplicar o valor atualizado. Para usar um remetente próprio, primeiro verifique o domínio no Resend e atualize `CONTACT_FROM_EMAIL`.
 
 ## Conteúdo profissional
 
 O conteúdo principal é organizado nestes arquivos:
 
 - `src/i18n/translations.js`: apresentação, formação, cursos e textos de interface em português e inglês.
-- `src/data/projects.js`: projetos, produtos e iniciativas profissionais.
+- `src/data/projects.js`: projetos, com link para o repositório no GitHub.
 - `src/data/experiences.js`: trajetória profissional e competências.
 - `src/utils/contact.js`: validações no navegador e envio para a API.
 - `server/contact.js`: validação do servidor e conteúdo da mensagem enviada.
@@ -150,16 +177,17 @@ O conteúdo principal é organizado nestes arquivos:
 
 Os canais configurados atualmente são:
 
-- E-mail: [guilhermehdias2007@gmail.com](mailto:guilhermehdias2007@gmail.com)
-- GitHub: [GuilhermeHortaDias](https://github.com/GuilhermeHortaDias)
-- LinkedIn: [Guilherme Horta Dias](https://www.linkedin.com/in/guilherme-horta-dias-54283b248/)
+- E-mail: [lucasbatistasuarte@gmail.com](mailto:lucasbatistasuarte@gmail.com)
+- WhatsApp: [+55 (31) 98267-8631](https://wa.me/5531982678631)
+- GitHub: [lucasduarte](https://github.com/lucasduarte)
+- LinkedIn: [Lucas Duarte](https://www.linkedin.com/in/lucas-duarte)
 
 ## Perfil apresentado
 
-O portfólio posiciona Guilherme na interseção entre produto, análise de negócios, processos e tecnologia. A formação inclui Engenharia de Software na PUC Minas, Desenvolvimento Mobile no COTEMIG e cursos de Product Manager e Product Discovery da PM3. A experiência apresentada acompanha a evolução de aprendiz a estágio em Análise de Dados e, depois, Analista de Negócios/Product Owner na Supermix.
+O portfólio posiciona Lucas na interseção entre automação de processos, inteligência artificial e desenvolvimento full-stack. A formação inclui Engenharia de Software na PUC Minas e o CS50 de Harvard. As experiências apresentam o trabalho atual com arquiteturas de RAG, automações com n8n e backend em C#/Java, além do freelance em Python com Flask e Playwright. O principal projeto em destaque é a plataforma de doações Alimentação para Todos, conduzida com uma equipe de 7 desenvolvedores usando Scrum.
 
-As competências são apresentadas de forma contextual nas experiências e no SIAC Web, sem níveis ou métricas artificiais. Os links de contato, GitHub e LinkedIn são reais.
+As competências são apresentadas de forma contextual nas experiências e nos projetos, sem níveis ou métricas artificiais.
 
 ## Autores
 
-Projeto acadêmico desenvolvido por **Guilherme Horta, Lucas Duarte e Rafael Abras**.
+Estrutura de front-end desenvolvida em conjunto com **Guilherme Horta** e **Rafael Abras**. Conteúdo, personalização, back-end de contato e hospedagem desta versão por **Lucas Duarte**.
