@@ -1,25 +1,68 @@
-// TODO(lucas): substituir pela URL real do repositório quando disponível.
-const LUCAS_GITHUB = 'https://github.com/lucasduarte';
-
 export const projectsByLanguage = {
   pt: [
     {
       id: 1,
+      period: '2024',
+      title: 'Auto_Quotes',
+      description: 'Aplicativo para geração automática de cotações de seguro de veículos, desenvolvido em Python com Flask e Playwright, com integração a APIs e manipulação de dados que reduziram em 20% o tempo de geração de cotações.',
+      technologies: ['Python', 'Flask', 'Playwright', 'Integração de APIs'],
+      repositoryUrl: 'https://github.com/caslulu/Auto_Quotes',
+    },
+    {
+      id: 2,
       period: '2025',
       title: 'Alimentação para Todos',
-      description: 'Liderança de uma equipe de 7 desenvolvedores com metodologia Scrum para criar uma plataforma de doações. Desenvolvimento do sistema de cadastro e integração de APIs para ONGs e doadores.',
+      description: 'Plataforma de doações criada com uma equipe de 7 desenvolvedores usando metodologia Scrum. Fui responsável pela liderança do time e pelo desenvolvimento do sistema de cadastro e da integração de APIs para ONGs e doadores.',
       technologies: ['JavaScript', 'Scrum', 'Liderança de Equipe', 'Integração de APIs'],
-      repositoryUrl: `${LUCAS_GITHUB}/alimentacao-para-todos`,
+    },
+    {
+      id: 3,
+      period: '2025',
+      title: 'Automação WhatsApp',
+      description: 'Fluxos de automação de mensagens para WhatsApp em Python, aplicando a mesma abordagem de otimização de processos manuais que uso em projetos profissionais de automação.',
+      technologies: ['Python', 'Automação', 'Integração de Sistemas'],
+      repositoryUrl: 'https://github.com/caslulu/automacaowhatsapp',
+    },
+    {
+      id: 4,
+      period: '2026',
+      title: 'eFinance',
+      description: 'Aplicação web de controle financeiro pessoal desenvolvida em TypeScript, com foco em organização de gastos e visualização de dados financeiros.',
+      technologies: ['TypeScript', 'Desenvolvimento Web', 'Controle Financeiro'],
+      repositoryUrl: 'https://github.com/caslulu/efinance',
     },
   ],
   en: [
     {
       id: 1,
+      period: '2024',
+      title: 'Auto_Quotes',
+      description: 'Application for automatic vehicle insurance quote generation, built in Python with Flask and Playwright, including API integrations and data handling that reduced quote generation time by 20%.',
+      technologies: ['Python', 'Flask', 'Playwright', 'API Integration'],
+      repositoryUrl: 'https://github.com/caslulu/Auto_Quotes',
+    },
+    {
+      id: 2,
       period: '2025',
       title: 'Alimentação para Todos',
-      description: 'Led a team of 7 developers using the Scrum methodology to build a donation platform. Developed the registration system and API integration for NGOs and donors.',
+      description: 'Donation platform built with a team of 7 developers using the Scrum methodology. I led the team and developed the registration system and the API integration for NGOs and donors.',
       technologies: ['JavaScript', 'Scrum', 'Team Leadership', 'API Integration'],
-      repositoryUrl: `${LUCAS_GITHUB}/alimentacao-para-todos`,
+    },
+    {
+      id: 3,
+      period: '2025',
+      title: 'WhatsApp Automation',
+      description: 'WhatsApp messaging automation flows in Python, applying the same manual process optimization approach I use in professional automation projects.',
+      technologies: ['Python', 'Automation', 'System Integration'],
+      repositoryUrl: 'https://github.com/caslulu/automacaowhatsapp',
+    },
+    {
+      id: 4,
+      period: '2026',
+      title: 'eFinance',
+      description: 'Personal finance management web application developed in TypeScript, focused on expense organization and financial data visualization.',
+      technologies: ['TypeScript', 'Web Development', 'Finance Management'],
+      repositoryUrl: 'https://github.com/caslulu/efinance',
     },
   ],
 };
