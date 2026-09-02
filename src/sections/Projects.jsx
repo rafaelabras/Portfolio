@@ -27,6 +27,16 @@ export function Projects() {
                     <li key={technology}>{technology}</li>
                   ))}
                 </ul>
+                {project.repositoryUrl && (
+                  <a
+                    className="project-repository-link"
+                    href={project.repositoryUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {section.repositoryLabel}
+                  </a>
+                )}
               </article>
             </li>
           ))}

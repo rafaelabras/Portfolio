@@ -1,21 +1,27 @@
+// TODO(lucas): substituir pela URL real do repositório quando disponível.
+const LUCAS_GITHUB = 'https://github.com/lucasduarte';
+
 export const projectsByLanguage = {
   pt: [
     {
       id: 1,
-      period: '2024 — Atual',
-      title: 'SIAC Web',
-      description: 'Atuação como Product Owner na evolução de funcionalidades da área comercial do SIAC Web, conectando necessidades do negócio ao trabalho do time técnico e acompanhando as entregas até a validação.',
-      technologies: ['Product Ownership', 'Análise de Processos', 'Levantamento e refinamento de requisitos', 'Discussão de Soluções', 'Validação de Entregas'],
+      year: 2025,
+      period: '2025',
+      title: 'Alimentação para Todos',
+      description: 'Liderança de uma equipe de 7 desenvolvedores com metodologia Scrum para criar uma plataforma de doações. Desenvolvimento do sistema de cadastro e integração de APIs para ONGs e doadores.',
+      technologies: ['JavaScript', 'Scrum', 'Liderança de Equipe', 'Integração de APIs'],
+      repositoryUrl: `${LUCAS_GITHUB}/alimentacao-para-todos`,
     },
   ],
   en: [
     {
       id: 1,
-      period: '2025 — Present',
-      title: 'SIAC Web',
-      description: 'Product Owner work supporting the evolution of SIAC Web features for the commercial area, connecting business needs with the technical team and following deliveries through validation.',
-      technologies: ['Product Ownership', 'Process Analysis', 'Requirements Elicitation and Refinement', 'Solution Discussions', 'Delivery Validation'],
+      year: 2025,
+      period: '2025',
+      title: 'Alimentação para Todos',
+      description: 'Led a team of 7 developers using the Scrum methodology to build a donation platform. Developed the registration system and API integration for NGOs and donors.',
+      technologies: ['JavaScript', 'Scrum', 'Team Leadership', 'API Integration'],
+      repositoryUrl: `${LUCAS_GITHUB}/alimentacao-para-todos`,
     },
   ],
 };
-
