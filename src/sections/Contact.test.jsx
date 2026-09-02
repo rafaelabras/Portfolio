@@ -20,7 +20,7 @@ describe('Contact', () => {
     );
   }
 
-  it('shows accessible errors and keeps generic social references unlinked', async () => {
+  it('shows accessible errors for an invalid submission', async () => {
     const user = userEvent.setup();
     renderContact();
 
@@ -29,10 +29,28 @@ describe('Contact', () => {
     expect(screen.getByLabelText('Nome')).toHaveAttribute('aria-invalid', 'true');
     expect(screen.getByLabelText('E-mail')).toHaveAccessibleDescription('Informe seu e-mail.');
     expect(screen.getByLabelText('Mensagem')).toHaveAccessibleDescription('Escreva uma mensagem.');
-    expect(screen.getByText('GitHub')).toBeInTheDocument();
-    expect(screen.getByText('LinkedIn')).toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: 'GitHub' })).not.toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: 'LinkedIn' })).not.toBeInTheDocument();
+  });
+
+  it('provides the real email and professional profile links', () => {
+    renderContact();
+
+    expect(screen.getByRole('link', { name: 'guilhermehdias2007@gmail.com' })).toHaveAttribute(
+      'href',
+      'mailto:guilhermehdias2007@gmail.com',
+    );
+
+    const github = screen.getByRole('link', { name: 'GitHub' });
+    expect(github).toHaveAttribute('href', 'https://github.com/GuilhermeHortaDias');
+    expect(github).toHaveAttribute('target', '_blank');
+    expect(github).toHaveAttribute('rel', 'noopener noreferrer');
+
+    const linkedin = screen.getByRole('link', { name: 'LinkedIn' });
+    expect(linkedin).toHaveAttribute(
+      'href',
+      'https://www.linkedin.com/in/guilherme-horta-dias-54283b248/',
+    );
+    expect(linkedin).toHaveAttribute('target', '_blank');
+    expect(linkedin).toHaveAttribute('rel', 'noopener noreferrer');
   });
 
   it('shows progress, sends to the endpoint and clears the form after success', async () => {

@@ -22,11 +22,6 @@ export function Hero() {
             </a>
           </div>
         </div>
-
-        <div className="avatar-placeholder" aria-label={hero.avatarLabel}>
-          <div className="avatar-head" />
-          <div className="avatar-body" />
-        </div>
       </div>
     </section>
   );

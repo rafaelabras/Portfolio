@@ -14,10 +14,11 @@ describe('Experience', () => {
     const entries = within(timeline).getAllByRole('article');
 
     expect(entries).toHaveLength(3);
-    expect(screen.getByRole('heading', { name: 'Desenvolvedor Front-End' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Projeto de extensão' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Monitor de programação' })).toBeInTheDocument();
-    expect(screen.getByText('Empresa Exemplo')).toBeInTheDocument();
-    expect(screen.getByRole('list', { name: 'Competências de Desenvolvedor Front-End' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Analista de Negócios / Product Owner' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Estágio em Análise de Dados' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Aprendiz' })).toBeInTheDocument();
+    expect(screen.getAllByText('Supermix')).toHaveLength(3);
+    expect(screen.getByRole('list', { name: 'Competências de Analista de Negócios / Product Owner' })).toBeInTheDocument();
+    expect(screen.getByText('Power BI')).toBeInTheDocument();
   });
 });

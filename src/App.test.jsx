@@ -9,7 +9,7 @@ import App from './App';
 afterEach(cleanup);
 
 describe('App', () => {
-  it('integrates the five portfolio sections and keeps footer profiles unlinked', () => {
+  it('integrates the five portfolio sections and links the footer profiles', () => {
     render(<App />);
 
     expect(screen.getByRole('navigation', { name: 'Navegação principal' })).toBeInTheDocument();
@@ -20,10 +20,18 @@ describe('App', () => {
     expect(document.querySelector('#contato')).toBeInTheDocument();
 
     const footer = screen.getByRole('contentinfo');
-    expect(within(footer).getByText('GitHub')).toBeInTheDocument();
-    expect(within(footer).getByText('LinkedIn')).toBeInTheDocument();
-    expect(within(footer).queryByRole('link', { name: 'GitHub' })).not.toBeInTheDocument();
-    expect(within(footer).queryByRole('link', { name: 'LinkedIn' })).not.toBeInTheDocument();
+    const github = within(footer).getByRole('link', { name: 'GitHub' });
+    expect(github).toHaveAttribute('href', 'https://github.com/GuilhermeHortaDias');
+    expect(github).toHaveAttribute('target', '_blank');
+    expect(github).toHaveAttribute('rel', 'noopener noreferrer');
+
+    const linkedin = within(footer).getByRole('link', { name: 'LinkedIn' });
+    expect(linkedin).toHaveAttribute(
+      'href',
+      'https://www.linkedin.com/in/guilherme-horta-dias-54283b248/',
+    );
+    expect(linkedin).toHaveAttribute('target', '_blank');
+    expect(linkedin).toHaveAttribute('rel', 'noopener noreferrer');
   });
 
   it('translates hero, projects and experiences from the header control', async () => {
@@ -32,14 +40,15 @@ describe('App', () => {
 
     await user.click(screen.getByRole('button', { name: 'English' }));
 
-    expect(screen.getByRole('heading', { name: '[Professional name]' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'View projects' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Projects' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Productivity dashboard' })).toBeInTheDocument();
-    expect(screen.getByRole('list', { name: 'Project timeline' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Experience' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Front-End Developer' })).toBeInTheDocument();
-    expect(screen.getByText('Example Company')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Guilherme Horta Dias' })).toBeInTheDocument();
+    expect(screen.getByText('Product Owner | Product, Business, and Technology')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'View projects and experience' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Projects and Experience' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'SIAC Web' })).toBeInTheDocument();
+    expect(screen.getByRole('list', { name: 'Projects and experience timeline' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Professional Experience' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Business Analyst / Product Owner' })).toBeInTheDocument();
+    expect(screen.getAllByText('Supermix')).toHaveLength(3);
   });
 
   it('translates accessibility, contact and footer content across the page', async () => {
@@ -51,7 +60,7 @@ describe('App', () => {
     expect(screen.getByRole('link', { name: 'Skip to content' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Contact' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Send message' })).toBeInTheDocument();
-    expect(screen.getByText('© 2026 Portfolio template. Demonstration content.')).toBeInTheDocument();
+    expect(screen.getByText('© 2026 Guilherme Horta Dias. Professional portfolio.')).toBeInTheDocument();
     expect(screen.getByRole('contentinfo')).toHaveAccessibleName('Portfolio footer');
   });
 });

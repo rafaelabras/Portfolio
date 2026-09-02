@@ -6,9 +6,23 @@ import { submitContact, validateContact } from '../utils/contact';
 const initialValues = { name: '', email: '', message: '', website: '' };
 
 const contactMethods = [
-  { type: 'email', label: 'contato@exemplo.com' },
-  { type: 'github', label: 'GitHub' },
-  { type: 'linkedin', label: 'LinkedIn' },
+  {
+    type: 'email',
+    label: 'guilhermehdias2007@gmail.com',
+    href: 'mailto:guilhermehdias2007@gmail.com',
+  },
+  {
+    type: 'github',
+    label: 'GitHub',
+    href: 'https://github.com/GuilhermeHortaDias',
+    external: true,
+  },
+  {
+    type: 'linkedin',
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/guilherme-horta-dias-54283b248/',
+    external: true,
+  },
 ];
 
 const iconPaths = {
@@ -85,8 +99,14 @@ export function Contact({ sendContact = submitContact }) {
             <ul className="contact-methods" aria-label={contact.methodsLabel}>
               {contactMethods.map((method) => (
                 <li key={method.type}>
-                  <span className="contact-icon"><ContactIcon type={method.type} /></span>
-                  <span>{method.label}</span>
+                  <a
+                    href={method.href}
+                    target={method.external ? '_blank' : undefined}
+                    rel={method.external ? 'noopener noreferrer' : undefined}
+                  >
+                    <span className="contact-icon"><ContactIcon type={method.type} /></span>
+                    <span>{method.label}</span>
+                  </a>
                 </li>
               ))}
             </ul>

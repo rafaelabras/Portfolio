@@ -1,18 +1,18 @@
 # Portfólio pessoal em React
 
-Modelo de portfólio pessoal desenvolvido com React e Vite. O projeto usa apenas dados fictícios para demonstrar apresentação profissional, projetos, experiências e contato sem expor informações ou perfis reais.
+Portfólio profissional de Guilherme Horta Dias, Product Owner e estudante de Engenharia de Software na PUC Minas. O conteúdo apresenta sua formação, trajetória na Supermix, atuação no SIAC Web e interesse na integração entre produto, negócio, processos, tecnologia e inteligência artificial.
 
 ## Funcionalidades
 
 - Apresentação inicial com chamadas para projetos e contato.
 - Interface completa em português e inglês, controlada pelo cabeçalho.
-- Timeline de projetos gerada a partir de dados mockados.
-- Timeline de experiências com período, organização, descrição e competências.
+- Timeline de projetos e experiências profissionais, com destaque para o SIAC Web.
+- Timeline da trajetória profissional na Supermix, com período, função, descrição e competências.
 - Formulário de contato com validação de nome, e-mail e mensagem.
 - Envio de e-mail pelo servidor com Vercel Functions e Resend.
 - E-mail responsivo com apresentação visual, dados do remetente e ação de resposta.
 - Modos claro e escuro com preferência persistida no navegador.
-- Ícones e referências sociais demonstrativas sem URLs vinculadas.
+- Ícones com acesso ao e-mail e aos perfis profissionais no GitHub e LinkedIn.
 - Navegação por âncoras, foco visível e link para pular ao conteúdo.
 - Layout responsivo para desktop, tablet e dispositivos móveis.
 - Testes automatizados dos principais comportamentos.
@@ -39,7 +39,7 @@ server/
 └── contact.test.js   # Testes do endpoint
 src/
 ├── components/       # Cabeçalho, rodapé e componentes compartilhados
-├── data/             # Projetos e experiências mockados
+├── data/             # Projetos e experiências profissionais em PT e EN
 ├── sections/         # Seções principais do portfólio
 ├── utils/            # Validação e cliente HTTP do formulário
 ├── App.jsx           # Composição da página
@@ -111,7 +111,7 @@ O seletor no cabeçalho usa a preferência de cores do sistema na primeira visit
 
 ## Idiomas
 
-O site sempre inicia em português. Os controles `PT / EN`, posicionados no grupo utilitário à direita do cabeçalho, traduzem navegação, apresentação, seções, dados mockados, formulário, validações, mensagens e rodapé sem recarregar a página. A seleção de idioma não é persistida entre acessos.
+O site sempre inicia em português. Os controles `PT / EN`, posicionados no grupo utilitário à direita do cabeçalho, traduzem navegação, apresentação, formação, projetos, experiências, formulário, validações, mensagens e rodapé sem recarregar a página. A seleção de idioma não é persistida entre acessos.
 
 O destinatário não fica gravado no código: ele é definido pela variável `CONTACT_RECIPIENT` da Vercel.
 
@@ -135,25 +135,30 @@ npx vercel --prod
 
 Para trocar o e-mail recebedor, altere somente `CONTACT_RECIPIENT` nas configurações do projeto na Vercel, ou remova e adicione novamente essa variável pela CLI. Em seguida, faça um novo deploy para aplicar o valor atualizado. Para usar um remetente próprio, primeiro verifique o domínio no Resend e atualize `CONTACT_FROM_EMAIL`.
 
-## Personalização
+## Conteúdo profissional
 
-Antes de publicar uma versão real, revise principalmente:
+O conteúdo principal é organizado nestes arquivos:
 
-- `src/sections/Hero.jsx`: nome, função e apresentação inicial.
-- `src/sections/About.jsx`: textos em português e inglês.
-- `src/data/projects.js`: projetos e tecnologias.
-- `src/data/experiences.js`: experiências e competências.
+- `src/i18n/translations.js`: apresentação, formação, cursos e textos de interface em português e inglês.
+- `src/data/projects.js`: projetos, produtos e iniciativas profissionais.
+- `src/data/experiences.js`: trajetória profissional e competências.
 - `src/utils/contact.js`: validações no navegador e envio para a API.
 - `server/contact.js`: validação do servidor e conteúdo da mensagem enviada.
 - Variável `CONTACT_RECIPIENT`: endereço que recebe as mensagens.
 - `src/sections/Contact.jsx`: canais de contato e referências sociais.
 - `src/components/Footer.jsx`: texto do rodapé.
 
-As referências a GitHub e LinkedIn são apenas rótulos visuais. Para uma versão real, elas podem ser substituídas por âncoras com URLs válidas e descrições acessíveis.
+Os canais configurados atualmente são:
 
-## Dados demonstrativos
+- E-mail: [guilhermehdias2007@gmail.com](mailto:guilhermehdias2007@gmail.com)
+- GitHub: [GuilhermeHortaDias](https://github.com/GuilhermeHortaDias)
+- LinkedIn: [Guilherme Horta Dias](https://www.linkedin.com/in/guilherme-horta-dias-54283b248/)
 
-Todos os nomes de pessoas, empresas, instituições, projetos, endereços e períodos são genéricos ou fictícios. Nenhum link externo de perfil ou projeto está configurado nesta versão.
+## Perfil apresentado
+
+O portfólio posiciona Guilherme na interseção entre produto, análise de negócios, processos e tecnologia. A formação inclui Engenharia de Software na PUC Minas, Desenvolvimento Mobile no COTEMIG e cursos de Product Manager e Product Discovery da PM3. A experiência apresentada acompanha a evolução de aprendiz a estágio em Análise de Dados e, depois, Analista de Negócios/Product Owner na Supermix.
+
+As competências são apresentadas de forma contextual nas experiências e no SIAC Web, sem níveis ou métricas artificiais. Os links de contato, GitHub e LinkedIn são reais.
 
 ## Autores
 
