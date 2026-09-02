@@ -1,8 +1,7 @@
 import { useLanguage } from '../i18n/LanguageContext';
 
-// TODO(lucas): substituir pelos perfis reais quando disponíveis.
-const LUCAS_GITHUB_URL = 'https://github.com/lucasduarte';
-const LUCAS_LINKEDIN_URL = 'https://www.linkedin.com/in/lucas-duarte';
+const LUCAS_GITHUB_URL = 'https://github.com/caslulu';
+const LUCAS_LINKEDIN_URL = 'https://www.linkedin.com/in/lucasduarteedev/';
 
 export function Footer() {
   const { content } = useLanguage();

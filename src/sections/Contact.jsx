@@ -5,9 +5,8 @@ import { submitContact, validateContact } from '../utils/contact';
 
 const initialValues = { name: '', email: '', message: '', website: '' };
 
-// TODO(lucas): substituir pelos perfis reais quando disponíveis.
-const LUCAS_GITHUB_URL = 'https://github.com/lucasduarte';
-const LUCAS_LINKEDIN_URL = 'https://www.linkedin.com/in/lucas-duarte';
+const LUCAS_GITHUB_URL = 'https://github.com/caslulu';
+const LUCAS_LINKEDIN_URL = 'https://www.linkedin.com/in/lucasduarteedev/';
 
 const contactMethods = [
   {
