@@ -179,12 +179,12 @@ Os canais configurados atualmente são:
 
 - E-mail: [lucasbatistasuarte@gmail.com](mailto:lucasbatistasuarte@gmail.com)
 - WhatsApp: [+55 (31) 98267-8631](https://wa.me/5531982678631)
-- GitHub: [lucasduarte](https://github.com/lucasduarte)
-- LinkedIn: [Lucas Duarte](https://www.linkedin.com/in/lucas-duarte)
+- GitHub: [caslulu](https://github.com/caslulu)
+- LinkedIn: [Lucas Duarte](https://www.linkedin.com/in/lucasduarteedev/)
 
 ## Perfil apresentado
 
-O portfólio posiciona Lucas na interseção entre automação de processos, inteligência artificial e desenvolvimento full-stack. A formação inclui Engenharia de Software na PUC Minas e o CS50 de Harvard. As experiências apresentam o trabalho atual com arquiteturas de RAG, automações com n8n e backend em C#/Java, além do freelance em Python com Flask e Playwright. O principal projeto em destaque é a plataforma de doações Alimentação para Todos, conduzida com uma equipe de 7 desenvolvedores usando Scrum.
+O portfólio posiciona Lucas na interseção entre automação de processos, inteligência artificial e desenvolvimento full-stack. A formação inclui Engenharia de Software na PUC Minas e o CS50 de Harvard. As experiências apresentam o trabalho atual com arquiteturas de RAG, automações com n8n e backend em C#/Java, além do freelance em Python com Flask e Playwright. A timeline de projetos reúne o Auto_Quotes (cotações automáticas), a plataforma de doações Alimentação para Todos, a automação de WhatsApp e o eFinance, todos com link para o repositório no GitHub.
 
 As competências são apresentadas de forma contextual nas experiências e nos projetos, sem níveis ou métricas artificiais.
 
