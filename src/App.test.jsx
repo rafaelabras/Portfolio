@@ -21,14 +21,14 @@ describe('App', () => {
 
     const footer = screen.getByRole('contentinfo');
     const github = within(footer).getByRole('link', { name: 'GitHub' });
-    expect(github).toHaveAttribute('href', 'https://github.com/GuilhermeHortaDias');
+    expect(github).toHaveAttribute('href', 'https://github.com/rafaelabras');
     expect(github).toHaveAttribute('target', '_blank');
     expect(github).toHaveAttribute('rel', 'noopener noreferrer');
 
     const linkedin = within(footer).getByRole('link', { name: 'LinkedIn' });
     expect(linkedin).toHaveAttribute(
       'href',
-      'https://www.linkedin.com/in/guilherme-horta-dias-54283b248/',
+      'https://www.linkedin.com/in/rafaelabras',
     );
     expect(linkedin).toHaveAttribute('target', '_blank');
     expect(linkedin).toHaveAttribute('rel', 'noopener noreferrer');
@@ -40,15 +40,15 @@ describe('App', () => {
 
     await user.click(screen.getByRole('button', { name: 'English' }));
 
-    expect(screen.getByRole('heading', { name: 'Guilherme Horta Dias' })).toBeInTheDocument();
-    expect(screen.getByText('Product Owner | Product, Business, and Technology')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'View projects and experience' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Projects and Experience' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'SIAC Web' })).toBeInTheDocument();
-    expect(screen.getByRole('list', { name: 'Projects and experience timeline' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Professional Experience' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Business Analyst / Product Owner' })).toBeInTheDocument();
-    expect(screen.getAllByText('Supermix')).toHaveLength(3);
+    expect(screen.getByRole('heading', { name: 'Rafael Abras' })).toBeInTheDocument();
+    expect(screen.getByText('Software Engineering Student')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'View projects' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Projects' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'TeachUP' })).toBeInTheDocument();
+    expect(screen.getByRole('list', { name: 'Projects timeline' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Experience' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Software Engineering Trainee' })).toBeInTheDocument();
+    expect(screen.getByText('Mais Dados Digital — Contagem, MG (Hybrid)')).toBeInTheDocument();
   });
 
   it('translates accessibility, contact and footer content across the page', async () => {
@@ -60,7 +60,7 @@ describe('App', () => {
     expect(screen.getByRole('link', { name: 'Skip to content' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Contact' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Send message' })).toBeInTheDocument();
-    expect(screen.getByText('© 2026 Guilherme Horta Dias. Professional portfolio.')).toBeInTheDocument();
+    expect(screen.getByText('© 2026 Rafael Abras. Academic project.')).toBeInTheDocument();
     expect(screen.getByRole('contentinfo')).toHaveAccessibleName('Portfolio footer');
   });
 });

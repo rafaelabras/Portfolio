@@ -31,29 +31,29 @@ describe('Contact', () => {
     expect(screen.getByLabelText('Mensagem')).toHaveAccessibleDescription('Escreva uma mensagem.');
   });
 
-  it('provides the real email and professional profile links', () => {
+  it('provides Rafael’s email and professional profile links', () => {
     renderContact();
 
-    expect(screen.getByRole('link', { name: 'guilhermehdias2007@gmail.com' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'rafaelabraslessa@gmail.com' })).toHaveAttribute(
       'href',
-      'mailto:guilhermehdias2007@gmail.com',
+      'mailto:rafaelabraslessa@gmail.com',
     );
 
     const github = screen.getByRole('link', { name: 'GitHub' });
-    expect(github).toHaveAttribute('href', 'https://github.com/GuilhermeHortaDias');
+    expect(github).toHaveAttribute('href', 'https://github.com/rafaelabras');
     expect(github).toHaveAttribute('target', '_blank');
     expect(github).toHaveAttribute('rel', 'noopener noreferrer');
 
     const linkedin = screen.getByRole('link', { name: 'LinkedIn' });
     expect(linkedin).toHaveAttribute(
       'href',
-      'https://www.linkedin.com/in/guilherme-horta-dias-54283b248/',
+      'https://www.linkedin.com/in/rafaelabras',
     );
     expect(linkedin).toHaveAttribute('target', '_blank');
     expect(linkedin).toHaveAttribute('rel', 'noopener noreferrer');
   });
 
-  it('shows progress, sends to the endpoint and clears the form after success', async () => {
+  it('shows progress, sends through EmailJS and clears the form after success', async () => {
     const user = userEvent.setup();
     let submittedValues;
     let resolveDelivery;
@@ -80,7 +80,7 @@ describe('Contact', () => {
 
     await act(async () => resolveDelivery({ ok: true }));
 
-    expect(screen.getByRole('status')).toHaveTextContent('Mensagem enviada com sucesso.');
+    expect(screen.getByRole('status')).toHaveTextContent('Mensagem enviada com sucesso. Obrigado pelo contato!');
     expect(screen.getByLabelText('Nome')).toHaveValue('');
     expect(screen.getByLabelText('E-mail')).toHaveValue('');
     expect(screen.getByLabelText('Mensagem')).toHaveValue('');
@@ -99,7 +99,7 @@ describe('Contact', () => {
     await user.click(screen.getByRole('button', { name: 'Enviar mensagem' }));
 
     expect(await screen.findByRole('alert')).toHaveTextContent(
-      'Não foi possível enviar a mensagem agora.',
+      'Não foi possível enviar agora. Tente novamente em instantes.',
     );
     expect(screen.getByLabelText('Nome')).toHaveValue('Pessoa Exemplo');
     expect(screen.getByLabelText('Mensagem')).toHaveValue('Mensagem que deve ser preservada.');

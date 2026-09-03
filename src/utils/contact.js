@@ -1,3 +1,6 @@
+import emailjs from '@emailjs/browser';
+import { emailJsConfig } from '../config/emailjs';
+
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const validationMessages = {
@@ -51,29 +54,26 @@ export function validateContact(values, language = 'pt') {
   return errors;
 }
 
-export async function submitContact(values, fetchImplementation = fetch) {
-  let response;
-
-  try {
-    response = await fetchImplementation('/api/contact', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(values),
-    });
-  } catch {
+export async function submitContact(values, emailJsClient = emailjs) {
+  if (values.website?.trim()) {
     throw new Error('Não foi possível enviar a mensagem agora.');
   }
 
-  let result = {};
   try {
-    result = await response.json();
+    await emailJsClient.send(
+      emailJsConfig.serviceId,
+      emailJsConfig.templateId,
+      {
+        to_name: emailJsConfig.recipientName,
+        from_name: values.name.trim(),
+        from_email: values.email.trim(),
+        message: values.message.trim(),
+      },
+      { publicKey: emailJsConfig.publicKey },
+    );
+
+    return { ok: true };
   } catch {
-    result = {};
+    throw new Error('Não foi possível enviar a mensagem agora.');
   }
-
-  if (!response.ok) {
-    throw new Error(result.error || 'Não foi possível enviar a mensagem agora.');
-  }
-
-  return result;
 }

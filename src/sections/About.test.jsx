@@ -12,10 +12,9 @@ describe('About', () => {
     render(<App />);
 
     expect(screen.getByRole('heading', { name: 'Sobre mim' })).toBeInTheDocument();
-    expect(screen.getByText(/Engenharia de Software na PUC Minas/)).toBeInTheDocument();
-    expect(screen.getByText('4º período')).toBeInTheDocument();
-    expect(screen.getByText(/Desenvolvimento Mobile.*COTEMIG.*2024/)).toBeInTheDocument();
-    expect(screen.getByText(/Product Manager.*40h.*Product Discovery.*30h/)).toBeInTheDocument();
+    expect(screen.getByText(/Engenharia de Software na PUC Minas, com experiência em desenvolvimento backend/)).toBeInTheDocument();
+    expect(screen.getByText('Backend, APIs e soluções com IA')).toBeInTheDocument();
+    expect(screen.getByText('Belo Horizonte, MG, Brasil')).toBeInTheDocument();
     expect(within(document.querySelector('#sobre')).queryByRole('button', { name: 'English' })).not.toBeInTheDocument();
 
     const englishButton = screen.getByRole('button', { name: 'English' });
@@ -23,8 +22,8 @@ describe('About', () => {
 
     expect(screen.getByRole('heading', { name: 'About me' })).toBeInTheDocument();
     expect(screen.getByText('Software Engineering — PUC Minas')).toBeInTheDocument();
-    expect(screen.getByText('4th semester')).toBeInTheDocument();
-    expect(screen.getByText('Current education')).toBeInTheDocument();
+    expect(screen.getByText('Backend, APIs, and AI solutions')).toBeInTheDocument();
+    expect(screen.getByText('Education')).toBeInTheDocument();
     expect(englishButton).toHaveAttribute('aria-pressed', 'true');
   });
 });

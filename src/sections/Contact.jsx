@@ -5,26 +5,6 @@ import { submitContact, validateContact } from '../utils/contact';
 
 const initialValues = { name: '', email: '', message: '', website: '' };
 
-const contactMethods = [
-  {
-    type: 'email',
-    label: 'guilhermehdias2007@gmail.com',
-    href: 'mailto:guilhermehdias2007@gmail.com',
-  },
-  {
-    type: 'github',
-    label: 'GitHub',
-    href: 'https://github.com/GuilhermeHortaDias',
-    external: true,
-  },
-  {
-    type: 'linkedin',
-    label: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/guilherme-horta-dias-54283b248/',
-    external: true,
-  },
-];
-
 const iconPaths = {
   email: <path d="M3 6.5 12 13l9-6.5M5 19h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2Z" />,
   github: <path d="M9 19c-4.5 1.4-4.5-2.5-6.2-3m12.4 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.8-1.4 5.8-6.2 0-1.4-.5-2.5-1.3-3.4.2-1-.1-2.1-.3-3.1 0 0-1-.3-3.5 1.3a12 12 0 0 0-6.4 0C6.6 2.5 5.5 2.8 5.5 2.8c-.2 1-.5 2.1-.2 3.1A4.9 4.9 0 0 0 4 9.3c0 4.8 3 5.9 5.8 6.2-.5.5-.7 1.2-.6 2V21" />,
@@ -42,6 +22,12 @@ function ContactIcon({ type }) {
 export function Contact({ sendContact = submitContact }) {
   const { language, content } = useLanguage();
   const contact = content.contact;
+  const { person } = content;
+  const contactMethods = [
+    { type: 'email', label: person.email, href: `mailto:${person.email}` },
+    { type: 'github', label: 'GitHub', href: person.github, external: true },
+    { type: 'linkedin', label: 'LinkedIn', href: person.linkedin, external: true },
+  ];
   const [values, setValues] = useState(initialValues);
   const [errorFields, setErrorFields] = useState([]);
   const [submission, setSubmission] = useState('idle');

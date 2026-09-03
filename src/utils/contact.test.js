@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import * as contact from './contact';
+import { emailJsConfig } from '../config/emailjs';
 
 describe('validateContact', () => {
   it('rejects every required field when the form is empty', () => {
@@ -45,12 +46,13 @@ describe('validateContact', () => {
 });
 
 describe('submitContact', () => {
-  it('posts the contact data as JSON to the server endpoint', async () => {
+  it('maps the contact data to the configured EmailJS template', async () => {
     expect(typeof contact.submitContact).toBe('function');
     let request;
-    const fetchImplementation = async (url, options) => {
-      request = { url, options };
-      return { ok: true, json: async () => ({ ok: true }) };
+    const emailJsClient = {
+      send: async (...arguments_) => {
+        request = arguments_;
+      },
     };
     const values = {
       name: 'Pessoa Exemplo',
@@ -59,24 +61,24 @@ describe('submitContact', () => {
       website: '',
     };
 
-    await contact.submitContact(values, fetchImplementation);
+    await expect(contact.submitContact(values, emailJsClient)).resolves.toEqual({ ok: true });
 
-    expect(request).toEqual({
-      url: '/api/contact',
-      options: {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(values),
+    expect(request).toEqual([
+      emailJsConfig.serviceId,
+      emailJsConfig.templateId,
+      {
+        to_name: 'Rafael Abras Lessa Freitas',
+        from_name: 'Pessoa Exemplo',
+        from_email: 'pessoa@exemplo.com',
+        message: 'Olá, gostaria de conversar.',
       },
-    });
+      { publicKey: emailJsConfig.publicKey },
+    ]);
   });
 
-  it('throws the safe server message when delivery fails', async () => {
+  it('throws a safe message when EmailJS delivery fails', async () => {
     expect(typeof contact.submitContact).toBe('function');
-    const fetchImplementation = async () => ({
-      ok: false,
-      json: async () => ({ error: 'Não foi possível enviar a mensagem agora.' }),
-    });
+    const emailJsClient = { send: async () => { throw new Error('provider detail'); } };
 
     await expect(
       contact.submitContact(
@@ -86,8 +88,22 @@ describe('submitContact', () => {
           message: 'Olá, gostaria de conversar.',
           website: '',
         },
-        fetchImplementation,
+        emailJsClient,
       ),
     ).rejects.toThrow('Não foi possível enviar a mensagem agora.');
+  });
+
+  it('does not send honeypot submissions to EmailJS', async () => {
+    let called = false;
+    const emailJsClient = { send: async () => { called = true; } };
+
+    await expect(contact.submitContact({
+      name: 'Pessoa Exemplo',
+      email: 'pessoa@exemplo.com',
+      message: 'Olá, gostaria de conversar.',
+      website: 'https://spam.example',
+    }, emailJsClient)).rejects.toThrow('Não foi possível enviar a mensagem agora.');
+
+    expect(called).toBe(false);
   });
 });
